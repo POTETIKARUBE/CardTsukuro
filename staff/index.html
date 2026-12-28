@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>運営専用</title></head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 20px"><p id="m">読み込んでいます…</p>
+<script>(async function(){var m=document.getElementById("m");
+try{var k=(location.hash.match(/k=([\w-]+)/)||[])[1];if(!k){m.textContent="このページは運営専用です。配布されたURLをそのまま開いてください。";return}
+var raw=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)});
+var r=await fetch("app.bin",{cache:"no-cache"});if(!r.ok)throw 0;var d=new Uint8Array(await r.arrayBuffer());
+var key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+var html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12)));
+document.open();document.write(html);document.close()}
+catch(e){m.textContent="開けませんでした。URLが途中で切れていないか確認してください。"}})();</script></body></html>
