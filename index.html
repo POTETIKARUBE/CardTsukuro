@@ -7254,7 +7254,7 @@ function lgReal(){const d=gameDate();return lgS(d.getFullYear(),d.getMonth()+1,d
 /* ===== プレゼントボックス・お知らせ・月別カレンダー装飾 ===== */
 const PB_KEY="cardmaker-present-v1",NW_KEY="cardmaker-news-v1";
 /* お知らせ：このファイル内で完結。gift を書くとプレゼントボックスに1回だけ届きます（例 gift:{coins:500}） */
-const NEWS=[];
+const NEWS=[{id:"release-20270101",d:"2027年1月1日",t:"サービス開始のお知らせ",b:"本日より「カドつく（Card Tsukuro）」のサービスを開始いたしました。\n自分だけのカードを作って、カードファイルに集めたり、印刷データの作成が可能です。\nアナログゲーム作りの第一歩に、ぜひご利用ください。\n\nおかっぱ堂"}];
 function pbClean(o){const r={v:1,items:[],del:o&&Array.isArray(o.del)?[...new Set(o.del.filter(x=>typeof x==="string"))].slice(-3000):[]},seen=new Set();if(o&&Array.isArray(o.items))for(const x of o.items){if(!x||typeof x.id!=="string"||seen.has(x.id)||!x.rew||typeof x.rew!=="object")continue;seen.add(x.id);r.items.push({id:x.id,title:String(x.title||"プレゼント"),at:+x.at||0,rew:x.rew,got:+x.got||0,res:Array.isArray(x.res)?x.res.map(String):[]})}return r}
 let pbSt;try{pbSt=pbClean(JSON.parse(localStorage.getItem(PB_KEY)||"null"))}catch(e){pbSt=pbClean(null)}
 function pbSave(){const done=pbSt.items.filter(x=>x.got).sort((a,b)=>b.got-a.got);if(done.length>300){const keep=new Set(done.slice(0,300));pbSt.del=pbSt.del.concat(done.slice(300).map(x=>x.id)).slice(-3000);pbSt.items=pbSt.items.filter(x=>!x.got||keep.has(x))}try{localStorage.setItem(PB_KEY,JSON.stringify(pbSt))}catch(e){}}
@@ -7289,7 +7289,7 @@ function pbOpen(){const d=pbDlg("pbModal","プレゼントボックス");if(!d._
  pbTab=0;pbMsg="";d.querySelector(".pbbody").innerHTML="";pbRender();setDrawer(false);lgClose();d.hidden=false}
 let nwCur=null;
 function nwRender(){const B=$("nwModal").querySelector(".pbbody"),x=NEWS.find(n=>n.id===nwCur);
- B.innerHTML=x?`<button type="button" class="btn" data-back="1">一覧にもどる</button><h3>${lgE(x.t)}</h3><p class="nwd">${lgE(x.d)}</p><p class="nwb">${lgE(x.b)}</p>`:!NEWS.length?`<p class="hint">現在お知らせはありません</p>`:`<ul class="pblist">${NEWS.map(n=>`<li><button type="button" class="nwrow" data-n="${n.id}"><span class="pbtx"><b>${lgE(n.t)}</b><small>${lgE(n.d)}</small></span>${nwRead[n.id]?"":'<em>未読</em>'}</button></li>`).join("")}</ul>`}
+ B.innerHTML=x?`<button type="button" class="btn" data-back="1">一覧にもどる</button><h3>${lgE(x.t)}</h3><p class="nwd">${lgE(x.d)}</p><p class="nwb" style="white-space:pre-line">${lgE(x.b)}</p>`:!NEWS.length?`<p class="hint">現在お知らせはありません</p>`:`<ul class="pblist">${NEWS.map(n=>`<li><button type="button" class="nwrow" data-n="${n.id}"><span class="pbtx"><b>${lgE(n.t)}</b><small>${lgE(n.d)}</small></span>${nwRead[n.id]?"":'<em>未読</em>'}</button></li>`).join("")}</ul>`}
 function ntOpen(){const d=pbDlg("nwModal","お知らせ");if(!d._on){d._on=1;d.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n){nwCur=b.dataset.n;nwRead[nwCur]=1;nwSave();nwBadge();nwRender()}else if(b.dataset.back){nwCur=null;nwRender()}})}
  nwCur=null;nwRender();setDrawer(false);d.hidden=false}
 /* ログイン判定：その日の分をプレゼントボックスへ（同じ日は1回だけ） */
