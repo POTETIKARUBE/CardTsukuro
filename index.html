@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 公開日時までの案内画面。時刻になると自動で本体が開きます */
 (function(){var T=Date.parse("2027-01-01T12:00:00+09:00");if(Date.now()>=T)return;
-document.write('<title>カード・プロキシメイカー カドつく-Card Tsukuro-</title><style>html,body{margin:0;background:#fff8e8;color:#2a2118;font-family:system-ui,sans-serif}#rg{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}#rg h1{margin:0;font-size:34px;letter-spacing:.06em}#rg p{margin:0;line-height:1.7}#rg .d{font-size:20px;font-weight:800}#rgc{display:flex;gap:8px}#rgc span{min-width:62px;padding:10px 4px;background:#fff;border:2px solid #2a2118;border-radius:12px;font-size:12px}#rgc b{display:block;font-size:26px;font-variant-numeric:tabular-nums}</style></head><body><main id="rg"><h1>カドつく</h1><p>Card Tsukuro</p><p class="d">2027年1月1日 12:00 公開</p><div id="rgc" role="timer"><span><b></b>日</span><span><b></b>時間</span><span><b></b>分</span><span><b></b>秒</span></div><p>時刻になると自動で開きます。<br>おかっぱ堂</p></main>');
+document.write('<title>カード・プロキシメーカー カドつく-Card Tsukuro-</title><style>html,body{margin:0;background:#fff8e8;color:#2a2118;font-family:system-ui,sans-serif}#rg{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}#rg h1{margin:0;font-size:34px;letter-spacing:.06em}#rg p{margin:0;line-height:1.7}#rg .d{font-size:20px;font-weight:800}#rgc{display:flex;gap:8px}#rgc span{min-width:62px;padding:10px 4px;background:#fff;border:2px solid #2a2118;border-radius:12px;font-size:12px}#rgc b{display:block;font-size:26px;font-variant-numeric:tabular-nums}</style></head><body><main id="rg"><h1>カドつく</h1><p>Card Tsukuro</p><p class="d">2027年1月1日 12:00 公開</p><div id="rgc" role="timer"><span><b></b>日</span><span><b></b>時間</span><span><b></b>分</span><span><b></b>秒</span></div><p>時刻になると自動で開きます。<br>おかっぱ堂</p></main>');
 var b=document.querySelectorAll("#rgc b");function t(){var r=T-Date.now();if(r<=0){location.reload();return}var x=Math.ceil(r/1000),v=[Math.floor(x/86400),Math.floor(x/3600)%24,Math.floor(x/60)%60,x%60];for(var i=0;i<4;i++)b[i].textContent=v[i];setTimeout(t,r%1000||1000)}t();
 document.write('<plaintext style="display:none">')})();
 </script>
@@ -16,7 +16,7 @@ try{var L=localStorage,k=L.getItem("cardmaker-skin-v1");if(k==="kobo")k="factory
 /* 表示設定（描画品質・動きを減らす）。保存がなければ「標準」 */
 (function(){var o={};try{o=JSON.parse(localStorage.getItem("cardmaker-settings-v1"))||{}}catch(e){}var d=document.documentElement;d.setAttribute("data-gfx",o.gfx==="low"||o.gfx==="high"?o.gfx:"std");if(o.rm)d.setAttribute("data-rm","");var mm=window.matchMedia.bind(window);window.matchMedia=function(q){if(d.hasAttribute("data-rm")&&/prefers-reduced-motion:\s*reduce/.test(q))return{matches:true,media:q,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}};return mm(q)}})();
 </script>
-<title>カード・プロキシメイカー カドつく-Card Tsukuro-</title>
+<title>カード・プロキシメーカー カドつく-Card Tsukuro-</title>
 <meta name="claude:search" content="自作アナログゲームのカード画像を作るツール。ベースのカード画像を読み込み、タイトルと効果テキストを入力して、フォント・位置・文字サイズ・色を調整し、PNGとして保存する。スマホとPCの両方で使えるカードジェネレーター。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
