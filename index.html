@@ -4565,17 +4565,25 @@ function computeRubies(text){
  }
  return out;
 }
+/* 本文中の p の出現がすべて、より長い親文字のルビに含まれる場合は true */
+function ruCovered(text,p,list){
+ const at=(w,fn)=>{for(let i=text.indexOf(w);i>=0;i=text.indexOf(w,i+1))fn(i)};
+ const spans=[];for(const q of list)if(q.r&&q.p&&q.p.length>p.length&&q.p.includes(p))at(q.p,i=>spans.push([i,i+q.p.length]));
+ if(!spans.length)return false;
+ let all=true;at(p,i=>{if(!spans.some(([a,b])=>a<=i&&i+p.length<=b))all=false});
+ return all;
+}
 function applyAuto(t,force){
  const key=t==="t"?"ruby":"rubyB",text=t==="t"?S.title:S.body,list=S[key],blk=S.rubyBlock[t];
  if(force)blk.length=0;
  let added=0,removed=0;
  if(tokenizer&&hasKanji(text)){
   for(const f of computeRubies(text)){
-   if(list.some(q=>q.p===f.p)||blk.includes(f.p))continue;
+   if(list.some(q=>q.p===f.p)||blk.includes(f.p)||ruCovered(text,f.p,list))continue;
    list.push({p:f.p,r:f.r,auto:true});added++;
   }
  }
- for(let i=list.length-1;i>=0;i--){const q=list[i];if(q.auto&&!text.includes(q.p)){list.splice(i,1);removed++}}
+ for(let i=list.length-1;i>=0;i--){const q=list[i];if(q.auto&&(!text.includes(q.p)||ruCovered(text,q.p,list))){list.splice(i,1);removed++}}
  if(added||removed||force){renderRubyList(t==="t"?"rubyList":"rubyListB",key);go()}
  return added;
 }
@@ -5069,8 +5077,8 @@ function exFontOpts(e){
 async function exAuto(e,force){
  if(force||/[\u3400-\u9FFF々]/.test(e.text)){if(!tokenizer){const ok=await loadKuromoji();if(!ok){if(force)msg("ルビ辞書を読み込めませんでした");return}}}
  if(force)e.blk=[];let add=0;
- if(tokenizer)for(const f of computeRubies(e.text||"")){if(e.ruby.some(q=>q.p===f.p)||(e.blk||[]).includes(f.p))continue;e.ruby.push({p:f.p,r:f.r,auto:true});add++}
- for(let i=e.ruby.length-1;i>=0;i--){const q=e.ruby[i];if(q.auto&&!e.text.includes(q.p))e.ruby.splice(i,1)}
+ if(tokenizer)for(const f of computeRubies(e.text||"")){if(e.ruby.some(q=>q.p===f.p)||(e.blk||[]).includes(f.p)||ruCovered(e.text||"",f.p,e.ruby))continue;e.ruby.push({p:f.p,r:f.r,auto:true});add++}
+ for(let i=e.ruby.length-1;i>=0;i--){const q=e.ruby[i];if(q.auto&&(!e.text.includes(q.p)||ruCovered(e.text,q.p,e.ruby)))e.ruby.splice(i,1)}
  exRubyList(e);go();if(force)msg(add?`${add}件のルビを追加しました`:"追加できるルビはありませんでした");
 }
 function exRubyList(e){
