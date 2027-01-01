@@ -571,6 +571,7 @@ body.pfopen{overflow:hidden}
 .pfbox .hint{margin:0;font-size:12px;line-height:1.6}
 #pfCv,#pfLong{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}#pfLong[hidden]{display:none}
 .pfseg,.pfact{display:flex;flex-wrap:wrap;gap:6px}.pfseg button{flex:1 1 0;min-width:70px;min-height:38px;padding:4px 6px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:800 12px/1.3 inherit;font-family:inherit;cursor:pointer}
+.pfseg[aria-label="テンプレート"] button{flex:1 1 40%}
 .pfseg button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .pfact .btn{flex:1 1 140px}
 .pff{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}
@@ -582,13 +583,21 @@ body.pfopen{overflow:hidden}
 .pffile{position:relative;align-self:flex-start;cursor:pointer}.pffile input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .pfchk{display:flex;align-items:center;gap:8px;font-size:13px}
 .pfid{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}.pfid i{font-style:normal}
-.nwtpl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nwtpl[hidden]{display:none}.nwtpl button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:800 13px/1.3 "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+#nwYSub,#nwPSub{display:flex;flex-direction:column;gap:8px;flex:none;max-height:0;overflow:hidden;visibility:hidden;margin-top:-10px;transition:max-height .34s ease,margin .34s ease,visibility 0s .34s}
+#nwYSub.on,#nwPSub.on{visibility:visible;margin-top:0;transition-delay:0s}
+#nwYSub.on{max-height:520px}#nwPSub.on{max-height:360px}
+#nwPSub{padding-left:16px;box-sizing:border-box}
+#nwYSub.on>.nwk,#nwPSub.on>.nwk{opacity:1;transform:none}
+.nwland .nwk img,#nwYSub .nwk img{width:56px;height:32px}
+#pfModal.maker{background:var(--panel)}#pfSync[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#nwYSub,#nwPSub{transition:none}}
 #bkPfRow{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;margin:0 0 10px}#bkPfRow[hidden]{display:none}
 </style>
 <div id="pfModal" role="dialog" aria-modal="true" aria-labelledby="pfTitle" hidden>
 <div class="pfbox">
 <div class="pfhead"><h2 id="pfTitle">プロフィール</h2><button type="button" class="btn" id="pfClose">閉じる</button></div>
 <p class="hint">ログイン不要で、この端末のブラウザ内にだけ保存します。本名や住所、電話番号、メールアドレスは入れないでください。</p>
+<p class="hint" id="pfSync" hidden>内容はプロフィールと同じものです。ここで直すと、プロフィールにも反映されます。</p>
 <canvas id="pfCv" width="1600" height="900" role="img" aria-label="自己紹介カードのプレビュー"></canvas>
 <div class="pfseg" role="group" aria-label="テンプレート"><button type="button" data-tpl="business" aria-pressed="false">名刺風</button><button type="button" data-tpl="student" aria-pressed="false">学生証風</button><button type="button" data-tpl="member" aria-pressed="false">会員証風</button><button type="button" data-tpl="guild" aria-pressed="false">ギルドカード風</button></div>
 <div class="pfseg" role="group" aria-label="カードの比率"><button type="button" data-ratio="wide" aria-pressed="true">16:9</button><button type="button" data-ratio="card" aria-pressed="false">名刺サイズ横</button></div>
@@ -617,10 +626,10 @@ body.pfopen{overflow:hidden}
 </div>
 <div id="nwS2" hidden>
 <p class="nwq">どちらのカードを作る？</p>
-<button type="button" id="nwTate" class="nwbig pri" aria-expanded="false" aria-controls="nwSub"><b>縦向き</b><small>トレーディングカード、かるた 等</small></button>
+<button type="button" id="nwTate" class="nwbig pri" aria-expanded="false" aria-controls="nwSub"><b>縦向き</b><small>トレーディングカード、かるた エトセトラ</small></button>
 <div id="nwSub" inert><button type="button" class="nwk" data-nw="tcg" style="--i:0"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2063%2088%22%3E%3Crect%20width%3D%2263%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%232f6fb5%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%2253%22%20height%3D%2238%22%20fill%3D%22%23bfe3ff%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2218.16%22%20r%3D%226%22%20fill%3D%22%23ffd24a%22/%3E%3Cpath%20d%3D%22M5%2044L24%2023.1L37%2036.400000000000006L45%2028.8L58%2044Z%22%20fill%3D%22%233f9a5a%22/%3E%3Crect%20x%3D%225%22%20y%3D%2246%22%20width%3D%2253%22%20height%3D%226%22%20rx%3D%221%22%20fill%3D%22%231d3f66%22/%3E%3Crect%20x%3D%225%22%20y%3D%2255%22%20width%3D%2253%22%20height%3D%2227%22%20rx%3D%222%22%20fill%3D%22%23fffdf6%22/%3E%3Cpath%20d%3D%22M10%2062h43M10%2068h43M10%2074h28%22%20stroke%3D%22%238a8578%22%20stroke-width%3D%222%22/%3E%3C/svg%3E" alt=""><span>トレーディングカード（枠あり）</span></button><button type="button" class="nwk" data-nw="noframe" style="--i:1"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2063%2088%22%3E%3Crect%20width%3D%2263%22%20height%3D%2288%22%20rx%3D%224%22%20fill%3D%22%23bfe3ff%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2230%22%20r%3D%2210%22%20fill%3D%22%23ffd24a%22/%3E%3Cpath%20d%3D%22M0%2088V66L26%2036L45%2066L53%2056L63%2070V88Z%22%20fill%3D%22%233f9a5a%22/%3E%3Cpath%20d%3D%22M8%2075h47M8%2082h30%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%3C/svg%3E" alt=""><span>トレーディングカード（枠なし）</span></button><button type="button" class="nwk" data-nw="karuta" style="--i:2"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2063%2088%22%3E%3Crect%20width%3D%2263%22%20height%3D%2288%22%20rx%3D%223%22%20fill%3D%22%23141010%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2253%22%20height%3D%2278%22%20fill%3D%22%23f8f3e4%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23141010%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M44%2016h8M48%2012v8%22%20stroke%3D%22%23141010%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M44%2032v36M31%2032v30M18%2032v42%22%20stroke%3D%22%23141010%22%20stroke-width%3D%226%22%20stroke-dasharray%3D%227%202%22/%3E%3C/svg%3E" alt=""><span>かるた</span></button><p class="nwwarn">新しく作ると、編集中の内容は置き換わります。残したいカードは、先にカードファイルへ保存してください。</p></div>
-<button type="button" id="nwYoko" class="nwbig" aria-expanded="false" aria-controls="nwYSub"><b>横向き</b><small>自己紹介カード（プロフィールと同じ内容）</small></button>
-<div id="nwYSub" class="nwtpl" hidden><button type="button" data-nwpf="business">名刺風</button><button type="button" data-nwpf="student">学生証風</button><button type="button" data-nwpf="member">会員証風</button><button type="button" data-nwpf="guild">ギルドカード風</button></div>
+<button type="button" id="nwYoko" class="nwbig pri" aria-expanded="false" aria-controls="nwYSub"><b>横向き</b><small>自己紹介カード</small></button>
+<div id="nwYSub" class="nwland" inert><button type="button" class="nwk" id="nwIntro" aria-expanded="false" aria-controls="nwPSub" style="--i:0"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2050%22%3E%3Crect%20width%3D%2288%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fdfcf9%22/%3E%3Crect%20width%3D%224%22%20height%3D%2250%22%20fill%3D%22%232f6fb5%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2217%22%20r%3D%228%22%20fill%3D%22%232f6fb5%22/%3E%3Cpath%20d%3D%22M32%2014h36M32%2021h24M12%2034h64M12%2041h44%22%20stroke%3D%22%238a8478%22%20stroke-width%3D%223%22/%3E%3C/svg%3E" alt=""><span>自己紹介カード</span></button><div id="nwPSub" class="nwland" inert><button type="button" class="nwk" data-nwpf="business" style="--i:0"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2050%22%3E%3Crect%20width%3D%2288%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fdfcf9%22/%3E%3Crect%20width%3D%224%22%20height%3D%2250%22%20fill%3D%22%232f6fb5%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2217%22%20r%3D%228%22%20fill%3D%22%232f6fb5%22/%3E%3Cpath%20d%3D%22M32%2014h36M32%2021h24M12%2034h64M12%2041h44%22%20stroke%3D%22%238a8478%22%20stroke-width%3D%223%22/%3E%3C/svg%3E" alt=""><span>名刺風</span></button><button type="button" class="nwk" data-nwpf="student" style="--i:1"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2050%22%3E%3Crect%20width%3D%2288%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23eef5fb%22/%3E%3Crect%20width%3D%2288%22%20height%3D%2211%22%20fill%3D%22%232f6fb5%22/%3E%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2220%22%20height%3D%2225%22%20fill%3D%22%23fff%22%20stroke%3D%22%232f6fb5%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M33%2020h46M33%2028h46M33%2036h34%22%20stroke%3D%22%2352667c%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E" alt=""><span>学生証風</span></button><button type="button" class="nwk" data-nwpf="member" style="--i:2"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2050%22%3E%3Crect%20width%3D%2288%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%232b2420%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2282%22%20height%3D%2244%22%20rx%3D%229%22%20fill%3D%22%23f6ecd8%22/%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%2282%22%20height%3D%2210%22%20fill%3D%22%23c0532f%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23c0532f%22/%3E%3Cpath%20d%3D%22M32%2029h42M32%2037h30%22%20stroke%3D%22%236d5026%22%20stroke-width%3D%223%22/%3E%3C/svg%3E" alt=""><span>会員証風</span></button><button type="button" class="nwk" data-nwpf="guild" style="--i:3"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2088%2050%22%3E%3Crect%20width%3D%2288%22%20height%3D%2250%22%20rx%3D%223%22%20fill%3D%22%23e3c98f%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2282%22%20height%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%234a3216%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M26%2012h36%22%20stroke%3D%22%234a3216%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M62%2020h16v10q-2%209-8%2012-6-3-8-12z%22%20fill%3D%22%238a2f2f%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2220%22%20width%3D%2217%22%20height%3D%2218%22%20fill%3D%22%234a3216%22/%3E%3Cpath%20d%3D%22M32%2025h24M32%2033h18%22%20stroke%3D%22%234a3216%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E" alt=""><span>ギルドカード風</span></button></div></div>
 <button type="button" id="nwRet" class="nwx">戻る</button>
 </div>
 </div>
@@ -3940,7 +3949,7 @@ body.fsel #toast,body.fmove #toast{bottom:calc(150px + env(safe-area-inset-botto
     <summary>①-2 始め方・枠の切り替え・かるた</summary>
     <div class="body doc">
      <p><b>始め方</b></p>
-     <ul><li><b>続きから作る</b>：前に閉じたときの続きから編集します。保存されたデータがないときは押せません。</li><li><b>新しく作る</b>：「縦向き」を押して、トレーディングカード（枠あり）、トレーディングカード（枠なし）、かるた、から選びます。「横向き」を押すと、自己紹介カード（名刺風、学生証風、会員証風、ギルドカード風）を作れます。</li><li><b>プロフィール</b>：メニュー上部の名前のボタンから開きます。ニックネーム、称号、アイコン、自己紹介を設定すると、自己紹介カードに反映されます。カードは画像として保存、共有できます。内容はこの端末のブラウザ内にだけ保存され、「データ管理」のバックアップで別の端末へ引き継げます。本名や連絡先は入れないでください。</li><li>新しく作ると、編集中の内容は置き換わります。残したいカードは、先にカードファイルへ保存してください。保存済みのカードは変わりません。</li><li><b>メニューから戻る</b>：メニューの「カードを作る」は、選択画面を出さずに編集中の画面へ戻ります。</li><li><b>作成中に作り直す</b>：画面上部の「新しく作る」を押します。カードファイルに未保存の変更があるときは、保存するかどうかを先に確認します。</li></ul>
+     <ul><li><b>続きから作る</b>：前に閉じたときの続きから編集します。保存されたデータがないときは押せません。</li><li><b>新しく作る</b>：「縦向き」を押して、トレーディングカード（枠あり）、トレーディングカード（枠なし）、かるた、から選びます。「横向き」→「自己紹介カード」の順に押し、名刺風、学生証風、会員証風、ギルドカード風から選びます。「戻る」で一つ前に戻れます。</li><li><b>プロフィール</b>：メニュー上部の名前のボタンから開きます。ニックネーム、称号、アイコン、自己紹介を設定すると、自己紹介カードに反映されます。カードは画像として保存、共有できます。内容はこの端末のブラウザ内にだけ保存され、「データ管理」のバックアップで別の端末へ引き継げます。本名や連絡先は入れないでください。</li><li>新しく作ると、編集中の内容は置き換わります。残したいカードは、先にカードファイルへ保存してください。保存済みのカードは変わりません。</li><li><b>メニューから戻る</b>：メニューの「カードを作る」は、選択画面を出さずに編集中の画面へ戻ります。</li><li><b>作成中に作り直す</b>：画面上部の「新しく作る」を押します。カードファイルに未保存の変更があるときは、保存するかどうかを先に確認します。</li></ul>
      <p><b>フレーム（枠）の切り替え</b></p>
      <p>表面の「カードの種類」で、あとからいつでも切り替えられます。カスタムモードでは、フレームの切り替えは「フレーム」の欄、かるたの背景の種類は「背景」の欄にあります。</p>
      <ul><li><b>標準</b>：枠と、タイトル・効果テキストの背景枠を表示します。</li><li><b>外周のみ</b>：外周の枠だけを残した、額縁の形にします。自分で読み込んだフレーム画像は、この形にできません。</li><li><b>枠なし</b>：背景とイラストがカード全面に広がります。</li><li>シンプルモードで「外周のみ」や「枠なし」を選ぶと、カスタムモードに切り替わります。</li><li>かるたは常にカスタムモードです（モードの切り替えボタンは表示されません）。</li><li>かるたでは「ON」「OFF」の2つから選びます。「ON」のときは、シンプルフレーム（装飾なし。はじめは黒）かカスタム外枠を選べます。背景は、シンプル背景（色を指定できます）かカスタム背景を選べます。</li></ul>
@@ -10953,7 +10962,7 @@ async function pfDraw(cv,o){
 }
 
 /* 画面 */
-let pfBack=null,pfTick=0,pfQueue=Promise.resolve();
+let pfMaker=false,pfBack=null,pfTick=0,pfQueue=Promise.resolve();
 function pfRender(){const n=++pfTick;pfQueue=pfQueue.then(()=>n===pfTick?pfDraw($("pfCv"),PF):null).catch(()=>{});return pfQueue}
 async function pfHead(){
  const b=$("diProfile");if(!b)return;
@@ -10972,12 +10981,14 @@ function pfFill(){
  for(const c of $("pfModal").querySelectorAll("[data-av] canvas"))pfIconDraw(c.getContext("2d"),+c.parentNode.dataset.av,0,0,c.width,PF.themeColor);
 }
 function pfChange(){PF.updatedAt=Date.now();if(!pfSave())msg("保存できませんでした（端末の空き容量を確認してください）");pfRender();pfHead()}
-function pfOpen(tpl){
+function pfOpen(tpl,maker){
+ pfMaker=!!maker;$("pfModal").classList.toggle("maker",pfMaker);$("pfTitle").textContent=pfMaker?"自己紹介カード制作":"プロフィール";$("pfClose").textContent=pfMaker?"戻る":"閉じる";$("pfSync").hidden=!pfMaker;
  if(tpl&&tpl in PF_TPL){PF.cardTemplate=tpl;pfSave()}
  pfBack=document.activeElement;setDrawer(false);$("pfLong").hidden=true;pfFill();$("pfModal").hidden=false;document.body.classList.add("pfopen");
  $("pfModal").scrollTop=0;$("pfClose").focus({preventScroll:true});pfRender();
 }
-function pfClose(){$("pfModal").hidden=true;document.body.classList.remove("pfopen");if(pfBack&&pfBack.focus&&pfBack.offsetParent)pfBack.focus({preventScroll:true})}
+function pfClose(){$("pfModal").hidden=true;document.body.classList.remove("pfopen");
+ if(pfMaker){pfMaker=false;nwOpen(nwHd);nwStep(2);nwExpand("nwYoko","nwYSub",true);nwExpand("nwIntro","nwPSub",true);return}if(pfBack&&pfBack.focus&&pfBack.offsetParent)pfBack.focus({preventScroll:true})}
 const pfBlob=async()=>{await pfRender();return new Promise(res=>$("pfCv").toBlob(res,"image/png"))};
 const pfFileName=()=>`kadotsuku_profile_${PF.cardTemplate}.png`;
 function pfInit(){
@@ -11529,7 +11540,8 @@ $("kbOn").addEventListener("click",()=>{S.karutaBadge=Object.assign({},DEF.karut
 /* 作成開始：新しくつくる／前回のデータからつくる */
 const NW_HAD=(()=>{try{return!!(localStorage.getItem(KEY2)||localStorage.getItem(KEY))}catch(e){return false}})();
 let nwUsed=false,nwBusy=false,nwBack=null,nwHd=false;
-function nwStep(n){$("nwYSub").hidden=true;$("nwYoko").setAttribute("aria-expanded","false");$("nwS1").hidden=n!==1;$("nwS2").hidden=n!==2;$("nwSub").classList.remove("on");$("nwSub").inert=true;$("nwTate").setAttribute("aria-expanded","false")}
+function nwExpand(btn,sub,on){$(sub).classList.toggle("on",on);$(sub).inert=!on;$(btn).setAttribute("aria-expanded",on)}
+function nwStep(n){nwExpand("nwYoko","nwYSub",false);nwExpand("nwIntro","nwPSub",false);$("nwS1").hidden=n!==1;$("nwS2").hidden=n!==2;$("nwSub").classList.remove("on");$("nwSub").inert=true;$("nwTate").setAttribute("aria-expanded","false")}
 function nwOpen(hd){nwHd=!!hd;nwBack=document.activeElement;const ok=NW_HAD||nwUsed;$("nwPrev").disabled=!ok;$("nwPrevNote").textContent=ok?"前回保存されたデータから再開します":"前回のデータはまだありません";nwStep(nwHd?2:1);$("nwDlg").hidden=false;(nwHd?$("nwTate"):ok?$("nwPrev"):$("nwNew")).focus({preventScroll:true})}
 function nwClose(){$("nwDlg").hidden=true}
 async function nwCreate(type){
@@ -11549,12 +11561,18 @@ async function nwCreate(type){
 }
 $("nwNew").addEventListener("click",()=>nwStep(2));
 $("nwPrev").addEventListener("click",()=>{nwUsed=true;nwClose();goVia("edit")});
-$("nwTate").addEventListener("click",()=>{const on=!$("nwSub").classList.contains("on");$("nwSub").classList.toggle("on",on);$("nwSub").inert=!on;$("nwTate").setAttribute("aria-expanded",on)});
+$("nwTate").addEventListener("click",()=>{const on=!$("nwSub").classList.contains("on");nwExpand("nwTate","nwSub",on);if(on){nwExpand("nwYoko","nwYSub",false);nwExpand("nwIntro","nwPSub",false)}});
 for(const b of $("nwSub").querySelectorAll("[data-nw]"))b.addEventListener("click",()=>nwCreate(b.dataset.nw));
-$("nwYoko").addEventListener("click",()=>{const on=$("nwYSub").hidden;$("nwYSub").hidden=!on;$("nwYoko").setAttribute("aria-expanded",on)});
-for(const b of $("nwYSub").querySelectorAll("[data-nwpf]"))b.addEventListener("click",()=>{nwClose();pfOpen(b.dataset.nwpf)});
+$("nwYoko").addEventListener("click",()=>{const on=!$("nwYSub").classList.contains("on");nwExpand("nwYoko","nwYSub",on);nwExpand("nwIntro","nwPSub",false);if(on)nwExpand("nwTate","nwSub",false)});
+$("nwIntro").addEventListener("click",()=>nwExpand("nwIntro","nwPSub",!$("nwPSub").classList.contains("on")));
+for(const b of $("nwPSub").querySelectorAll("[data-nwpf]"))b.addEventListener("click",()=>{nwClose();pfOpen(b.dataset.nwpf,true)});
 $("nwX").addEventListener("click",()=>{nwClose();if(nwBack&&nwBack.focus)nwBack.focus({preventScroll:true})});
-$("nwRet").addEventListener("click",()=>nwHd?nwClose():nwStep(1));
+$("nwRet").addEventListener("click",()=>{ /* 開いている階層を1つずつ閉じる */
+ if($("nwPSub").classList.contains("on"))nwExpand("nwIntro","nwPSub",false);
+ else if($("nwYSub").classList.contains("on"))nwExpand("nwYoko","nwYSub",false);
+ else if($("nwSub").classList.contains("on"))nwExpand("nwTate","nwSub",false);
+ else if(nwHd)nwClose();else nwStep(1);
+});
 /* 保存済みかどうか：最後にカードファイルへ保存（または読み込み）した表裏の絵柄とサイズを照合する */
 const SV_KEY="cardmaker-savedsig-v1";
 function nwHash(fc,bc){let h=2166136261;for(const c of[fc,bc]){const d=new Uint32Array(c.getContext("2d").getImageData(0,0,c.width,c.height).data.buffer);for(let i=0;i<d.length;i++)h=Math.imul(h^d[i],16777619);h=Math.imul(h^c.width,16777619)^c.height}return(h>>>0).toString(36)+":"+JSON.stringify(S.size)}
