@@ -3312,7 +3312,7 @@ body.fsel #toast,body.fmove #toast{bottom:calc(150px + env(safe-area-inset-botto
 <details open id="secType">
  <summary><span>カードの種類</span></summary>
  <div class="body">
-  <div class="seg typeseg" role="group" aria-label="カードの種類"><div id="fmtSw"><button type="button" data-f="tcg">トレーディングカード</button><button type="button" data-f="karuta">かるた</button></div><button type="button" id="fmtYoko">横向きカード</button></div>
+  <div class="seg typeseg" role="group" aria-label="カードの種類"><div id="fmtSw"><button type="button" data-f="tcg">トレーディング<wbr>カード</button><button type="button" data-f="karuta">かるた</button></div><button type="button" id="fmtYoko">横向き<wbr>カード</button></div>
  </div>
 </details>
 <details open id="secFmt">
@@ -3716,6 +3716,19 @@ body.fsel #toast,body.fmove #toast{bottom:calc(150px + env(safe-area-inset-botto
 .pfpick .pfavs button:focus-visible{box-shadow:inset 0 0 0 2px var(--green)!important}
 .pfpick .pfavs canvas{border-radius:0!important}
 .ykflds,.pfflds{display:grid;gap:10px}
+.typeseg button{word-break:keep-all}
+.ykhead{display:flex;align-items:center;gap:8px}
+.ykhead h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:359px){.ykhead{gap:4px!important}.ykhead h2{font-size:14px!important;letter-spacing:0!important}#ykNew{padding:0 6px!important;font-size:12px}#ykSkin{width:40px!important}}
+#ykNew{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#222;font-weight:700;white-space:nowrap}
+#ykSkin{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:#fff;color:#222;padding:0}
+#ykSkin svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block!important;opacity:1!important;transform:none!important}
+#ykStampBox{display:grid;gap:8px}
+#ykStampBox[hidden],#ykView [data-frame=letter][hidden]{display:none!important}
+.ykflds select+input{margin-top:6px}
+.ykflds input[hidden]{display:none}
+#ykView input[type=range]{width:100%}
+#ykPhotoBox{display:grid;gap:8px;margin-top:10px;margin-bottom:12px}
 .ykflds>[hidden],.pfflds>[hidden],#ykPhotoBox[hidden]{display:none!important}
 body.ykopen #menuBtn{display:flex!important;visibility:visible;opacity:1;pointer-events:auto;z-index:80}
 body.ykopen #dscrim{z-index:78}
@@ -3735,7 +3748,7 @@ body.ykopen #drawer{z-index:79}
 @media (max-height:560px) and (max-width:899px){#ykView .pv{position:static}}
 </style>
 <div id="ykView" role="region" aria-labelledby="ykTitle" hidden>
-<div class="ykhead"><h2 id="ykTitle">横向きカード作成</h2></div>
+<div class="ykhead"><h2 id="ykTitle">カードメーカー</h2><button type="button" id="ykNew">新しく作る</button><button type="button" id="ykSkin"></button></div>
 <div class="app">
 <section class="pv" aria-label="プレビュー">
  <div class="sidesw" id="ykSideSw" role="tablist" aria-label="表面と裏面の切り替え"><button type="button" role="tab" data-side="front" aria-selected="true"></button><button type="button" role="tab" data-side="back" aria-selected="false"></button></div>
@@ -3746,13 +3759,15 @@ body.ykopen #drawer{z-index:79}
  <div class="pvbar"><span class="seg" role="group" aria-label="表示切替"><button type="button" id="ykEdit" aria-pressed="true">編集プレビュー</button><button type="button" id="ykImg" aria-pressed="false">長押し保存用</button></span><span id="ykDim"></span></div>
 </section>
 <div class="ctl">
+<details open id="ykSecType"><summary><span>カードの種類</span></summary><div class="body"><div class="seg typeseg" role="group" aria-label="カードの種類"><button type="button" data-yktype="tcg" aria-pressed="false">トレーディング<wbr>カード</button><button type="button" data-yktype="karuta" aria-pressed="false">かるた</button><button type="button" data-yktype="yoko" aria-pressed="true">横向き<wbr>カード</button></div></div></details>
 <details open><summary><span>テンプレート</span></summary><div class="body"><div class="seg ykseg" role="group" aria-label="テンプレート"><button type="button" data-tpl="business" aria-pressed="false">名刺風</button><button type="button" data-tpl="student" aria-pressed="false">学生証風</button><button type="button" data-tpl="member" aria-pressed="false">会員証風</button><button type="button" data-tpl="guild" aria-pressed="false">ギルドカード風</button></div></div></details>
 <details open id="ykSecText"><summary><span>入力内容</span></summary><div class="body"><div id="ykFields" class="ykflds"></div><label class="chk"><input type="checkbox" id="ykShowId"><span id="ykShowLab">カードにID番号を載せる</span></label><p class="hint">テンプレートに合わせて項目が切り替わります。本名や連絡先は入れないでください。</p></div></details>
 <details><summary><span>① 配色</span></summary><div class="body"><div id="ykThemeCc"></div><div class="pfcols" id="ykCols"></div></div></details>
 <details id="ykSecAv"><summary><span>② アイコン画像</span></summary><div class="body"><div class="sub0">アイコンの表示</div><div class="seg ykseg" role="group" aria-label="アイコンの表示"><button type="button" data-ion="1" aria-pressed="false">表示する</button><button type="button" data-ion="0" aria-pressed="false">表示しない</button></div><div id="ykPhotoBox"><div class="sub0">写真枠の比率</div><div class="seg ykseg" role="group" aria-label="写真枠の比率"><button type="button" data-photo="photo" aria-pressed="false">証明写真</button><button type="button" data-photo="square" aria-pressed="false">正方形</button></div></div><div class="pfpick" id="ykAvs"></div><label class="btn pffile">画像を選ぶ<input type="file" id="ykFile" accept="image/png,image/jpeg,image/webp"></label><div id="ykBgCc"></div><button type="button" class="btn sm" data-clear="colors">テンプレートの色に戻す</button></div></details>
 <details><summary><span>③ アイコンの背景と枠</span></summary><div class="body"><div class="sub0">背景</div><div class="seg ykseg" role="group" aria-label="背景"><button type="button" data-icbg="" aria-pressed="false">標準</button><button type="button" data-icbg="solid" aria-pressed="false">単色</button><button type="button" data-icbg="grad" aria-pressed="false">グラデ</button><button type="button" data-icbg="theme" aria-pressed="false">テーマ連動</button><button type="button" data-icbg="none" aria-pressed="false">透明</button></div><div id="ykIcBgCc"></div><div class="sub0">枠</div><div class="seg ykseg" role="group" aria-label="枠"><button type="button" data-icfr="" aria-pressed="false">標準</button><button type="button" data-icfr="none" aria-pressed="false">なし</button><button type="button" data-icfr="single" aria-pressed="false">単線</button><button type="button" data-icfr="double" aria-pressed="false">二重</button><button type="button" data-icfr="round" aria-pressed="false">角丸</button><button type="button" data-icfr="circle" aria-pressed="false">丸</button><button type="button" data-icfr="shield" aria-pressed="false">盾</button></div><div id="ykIcFrCc"></div><div id="ykIcFgCc"></div><button type="button" class="btn sm" data-clear="icon">アイコンの設定を初期値に戻す</button></div></details>
-<details id="ykSecShield"><summary><span>④ 盾のデザイン</span></summary><div class="body"><div class="sub0">盾の形</div><div class="seg ykseg" role="group" aria-label="盾の形"><button type="button" data-shield="classic" aria-pressed="false">クラシック盾</button><button type="button" data-shield="pointed" aria-pressed="false">尖頭盾</button><button type="button" data-shield="crest" aria-pressed="false">紋章フレーム</button><button type="button" data-shield="ribbon" aria-pressed="false">リボン付き盾</button></div><label class="f">盾の中の図柄<select id="ykBadgeIc"></select></label><button type="button" class="btn sm" data-clear="shield">盾を初期値に戻す</button></div></details>
-<details><summary><span>⑤ フレーム</span></summary><div class="body"><div class="sub0">枠の形</div><div class="seg ykseg" role="group" aria-label="枠の形"><button type="button" data-shape="rect" aria-pressed="false">四角</button><button type="button" data-shape="round" aria-pressed="false">角丸</button><button type="button" data-shape="cut" aria-pressed="false">面取り</button><button type="button" data-shape="pill" aria-pressed="false">ピル</button><button type="button" data-shape="arch" aria-pressed="false">アーチ</button></div><div class="sub0">枠線の種類</div><div class="seg ykseg" role="group" aria-label="枠線の種類"><button type="button" data-frame="std" aria-pressed="false">標準</button><button type="button" data-frame="simple" aria-pressed="false">シンプル</button><button type="button" data-frame="double" aria-pressed="false">二重線</button><button type="button" data-frame="bold" aria-pressed="false">太枠</button><button type="button" data-frame="deco" aria-pressed="false">装飾ライン</button></div><div class="sub0">四隅の装飾線</div><div class="seg ykseg" role="group" aria-label="四隅の装飾線"><button type="button" data-corner="1" aria-pressed="false">ON</button><button type="button" data-corner="0" aria-pressed="false">OFF</button></div><div id="ykFrameCc"></div><button type="button" class="btn sm" data-clear="frameColor">テンプレートの色に戻す</button></div></details>
+<details id="ykSecShield"><summary><span>④ 紋章のデザイン</span></summary><div class="body"><div class="sub0">紋章のプリセット</div><div class="seg ykseg" role="group" aria-label="紋章のプリセット"><button type="button" data-emb="0">標準</button><button type="button" data-emb="1">王国</button><button type="button" data-emb="2">騎士団</button><button type="button" data-emb="3">学術院</button><button type="button" data-emb="4">商会</button><button type="button" data-emb="5">祝祭</button></div><div class="sub0">紋章の枠</div><div class="seg ykseg" role="group" aria-label="紋章の枠"><button type="button" data-shield="classic" aria-pressed="false">クラシック盾</button><button type="button" data-shield="pointed" aria-pressed="false">尖頭盾</button><button type="button" data-shield="crest" aria-pressed="false">紋章フレーム</button><button type="button" data-shield="ribbon" aria-pressed="false">リボン付き盾</button><button type="button" data-shield="round" aria-pressed="false">円形紋</button><button type="button" data-shield="hex" aria-pressed="false">六角紋</button></div><label class="f">紋章の図柄<select id="ykBadgeIc"></select></label><div id="ykEmBgCc"></div><div id="ykEmEdCc"></div><div id="ykEmFgCc"></div><button type="button" class="btn sm" data-clear="shield">紋章を初期値に戻す</button></div></details>
+<details id="ykSecStamp"><summary><span>発行スタンプ</span></summary><div class="body"><div class="sub0">スタンプ</div><div class="seg ykseg" role="group" aria-label="スタンプ"><button type="button" data-son="1" aria-pressed="false">押す</button><button type="button" data-son="0" aria-pressed="false">押さない</button></div><div id="ykStampBox"><label class="f">スタンプの文言<input type="text" id="ykStText" maxlength="8" autocomplete="off" placeholder="認定"></label><div class="sub0">よく使う文言</div><div class="seg ykseg" role="group" aria-label="よく使う文言"><button type="button" data-stx="認定" aria-pressed="false">認定</button><button type="button" data-stx="発行済み" aria-pressed="false">発行済み</button><button type="button" data-stx="公認" aria-pressed="false">公認</button><button type="button" data-stx="合格" aria-pressed="false">合格</button></div><div class="sub0">形</div><div class="seg ykseg" role="group" aria-label="形"><button type="button" data-sshape="circle" aria-pressed="false">丸</button><button type="button" data-sshape="square" aria-pressed="false">角</button><button type="button" data-sshape="oval" aria-pressed="false">だ円</button><button type="button" data-sshape="seal" aria-pressed="false">印章</button></div><div class="sub0">枠</div><div class="seg ykseg" role="group" aria-label="枠"><button type="button" data-sline="single" aria-pressed="false">単線</button><button type="button" data-sline="double" aria-pressed="false">二重</button><button type="button" data-sline="dashed" aria-pressed="false">点線</button></div><div id="ykStCc"></div><label class="f">角度<input type="range" id="ykStAngle" min="-45" max="45" step="1"></label><label class="f">大きさ<input type="range" id="ykStSize" min="60" max="160" step="1"></label><label class="f">横の位置<input type="range" id="ykStX" min="8" max="92" step="1"></label><label class="f">縦の位置<input type="range" id="ykStY" min="12" max="88" step="1"></label><p class="hint">スタンプは表面に押されます。</p></div></div></details>
+<details><summary><span>⑤ フレーム</span></summary><div class="body"><div class="sub0">枠の形</div><div class="seg ykseg" role="group" aria-label="枠の形"><button type="button" data-shape="rect" aria-pressed="false">四角</button><button type="button" data-shape="round" aria-pressed="false">角丸</button><button type="button" data-shape="cut" aria-pressed="false">面取り</button><button type="button" data-shape="pill" aria-pressed="false">ピル</button><button type="button" data-shape="arch" aria-pressed="false">アーチ</button></div><div class="sub0">枠線の種類</div><div class="seg ykseg" role="group" aria-label="枠線の種類"><button type="button" data-frame="std" aria-pressed="false">標準</button><button type="button" data-frame="simple" aria-pressed="false">シンプル</button><button type="button" data-frame="double" aria-pressed="false">二重線</button><button type="button" data-frame="bold" aria-pressed="false">太枠</button><button type="button" data-frame="deco" aria-pressed="false">装飾フレーム</button><button type="button" data-frame="letter" aria-pressed="false">レター枠</button></div><div class="sub0">四隅の装飾線</div><div class="seg ykseg" role="group" aria-label="四隅の装飾線"><button type="button" data-corner="1" aria-pressed="false">ON</button><button type="button" data-corner="0" aria-pressed="false">OFF</button></div><div id="ykFrameCc"></div><button type="button" class="btn sm" data-clear="frameColor">テンプレートの色に戻す</button></div></details>
 <details><summary><span>フォント・文字の色</span></summary><div class="body"><div class="f2">フォント<div class="dd" id="ykFont"></div></div><div id="ykTextCc"></div><button type="button" class="btn sm" data-clear="textColor">テンプレートの色に戻す</button></div></details>
 <details><summary><span>裏面設定</span></summary><div class="body"><label class="f">裏面のひとこと<textarea id="ykBackText" maxlength="60" rows="2" placeholder="交換してください"></textarea></label><p class="hint">裏面は表面のテンプレートに合わせたデザインになります。上の「裏面」を押すと確認できます。</p></div></details>
 </div>
@@ -4028,7 +4043,7 @@ body.ykopen #drawer{z-index:79}
     <summary>①-2 始め方・枠の切り替え・かるた</summary>
     <div class="body doc">
      <p><b>始め方</b></p>
-     <ul><li><b>続きから作る</b>：前に閉じたときの続きから編集します。保存されたデータがないときは押せません。</li><li><b>新しく作る</b>：「縦向き」を押して、トレーディングカード（枠あり）、トレーディングカード（枠なし）、かるた、から選びます。「横向き」→「自己紹介カード」の順に押し、名刺風、学生証風、会員証風、ギルドカード風から選びます。「戻る」で一つ前に戻れます。横向きの作成画面はメニューボタンから各画面へ移動できます。アイコンは分類を選んで探せます。テンプレートごとに入力欄が切り替わり、アイコンの表示と背景・枠、枠の形、ギルドカードの盾も変更できます。「カードの種類」で「横向きカード」を選んでも開けます。縦向きと同じ並びで、表面と裏面の切り替え、拡大と移動、色、フレーム、フォント、マーク挿入、出力、見本の初期値に戻す操作が使えます。</li><li><b>プロフィール</b>：メニュー上部の名前のボタンから開きます。ニックネーム、称号、アイコン、自己紹介を設定すると、自己紹介カードに反映されます。カードは画像として保存、共有できます。内容はこの端末のブラウザ内にだけ保存され、「データ管理」のバックアップで別の端末へ引き継げます。本名や連絡先は入れないでください。</li><li><b>メニューから戻る</b>：メニューの「カードを作る」は、選択画面を出さずに編集中の画面へ戻ります。</li><li><b>作成中に作り直す</b>：画面上部の「新しく作る」を押します。カードファイルに未保存の変更があるときは、保存するかどうかを先に確認します。</li></ul>
+     <ul><li><b>続きから作る</b>：前に閉じたときの続きから編集します。保存されたデータがないときは押せません。</li><li><b>新しく作る</b>：「縦向き」を押して、トレーディングカード（枠あり）、トレーディングカード（枠なし）、かるた、から選びます。「横向き」→「自己紹介カード」の順に押し、名刺風、学生証風、会員証風、ギルドカード風から選びます。「戻る」で一つ前に戻れます。横向きの作成画面はメニューボタンから各画面へ移動できます。アイコンは分類を選んで探せます。テンプレートごとに入力欄が切り替わり、アイコンの表示と背景・枠、枠の形、ギルドカードの紋章と発行スタンプも変更できます。「カードの種類」で「横向きカード」を選んでも開けます。縦向きと同じ並びで、表面と裏面の切り替え、拡大と移動、色、フレーム、フォント、マーク挿入、出力、見本の初期値に戻す操作が使えます。</li><li><b>プロフィール</b>：メニュー上部の名前のボタンから開きます。ニックネーム、称号、アイコン、自己紹介を設定すると、自己紹介カードに反映されます。カードは画像として保存、共有できます。内容はこの端末のブラウザ内にだけ保存され、「データ管理」のバックアップで別の端末へ引き継げます。本名や連絡先は入れないでください。</li><li><b>メニューから戻る</b>：メニューの「カードを作る」は、選択画面を出さずに編集中の画面へ戻ります。</li><li><b>作成中に作り直す</b>：画面上部の「新しく作る」を押します。カードファイルに未保存の変更があるときは、保存するかどうかを先に確認します。</li></ul>
      <p><b>フレーム（枠）の切り替え</b></p>
      <p>表面の「フレーム」で、あとからいつでも切り替えられます。カスタムモードでは、フレームの切り替えは「フレーム」の欄、かるたの背景の種類は「背景」の欄にあります。</p>
      <ul><li><b>標準</b>：枠と、タイトル・効果テキストの背景枠を表示します。</li><li><b>外周のみ</b>：外周の枠だけを残した、額縁の形にします。自分で読み込んだフレーム画像は、この形にできません。</li><li><b>枠なし</b>：背景とイラストがカード全面に広がります。</li><li>シンプルモードで「外周のみ」や「枠なし」を選ぶと、カスタムモードに切り替わります。</li><li>かるたは常にカスタムモードです（モードの切り替えボタンは表示されません）。</li><li>かるたでは「ON」「OFF」の2つから選びます。「ON」のときは、シンプルフレーム（装飾なし。はじめは黒）かカスタム外枠を選べます。背景は、シンプル背景（色を指定できます）かカスタム背景を選べます。</li></ul>
@@ -10950,7 +10965,7 @@ function pfClean(o){
  const c=o.card&&typeof o.card==="object"?o.card:{};
  const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:"";
  const tpl=o.cardTemplate in PF_TPL?o.cardTemplate:"business",themeSet=typeof c.themeSet==="boolean"?c.themeSet:/^#[0-9a-f]{6}$/i.test(o.themeColor)&&o.themeColor.toLowerCase()!==PF_THEMES[0];
- return Object.assign({},o,{
+ const out=Object.assign({},o,{
   schemaVersion:Math.max(1,Math.floor(+o.schemaVersion||1)),
   accountId:typeof o.accountId==="string"&&o.accountId.length>=8?o.accountId.slice(0,64):pfUuid(),
   createdAt:+o.createdAt>0?+o.createdAt:Date.now(),
@@ -10962,40 +10977,55 @@ function pfClean(o){
   cardTemplate:o.cardTemplate in PF_TPL?o.cardTemplate:"business",
   snsId:str(o.snsId,30),
   card:Object.assign({},c,{affiliation:str(c.affiliation,20),favorite:str(c.favorite,20),ratio:c.ratio in PF_RATIO?c.ratio:"wide",showId:c.showId!==false,
-   frame:["std","simple","double","bold","deco"].includes(c.frame)?c.frame:"std",shape:["rect","round","cut","pill","arch"].includes(c.shape)?c.shape:"rect",shield:["classic","pointed","crest","ribbon"].includes(c.shield)?c.shield:"classic",ic:pfIcClean(c.ic),tf:pfTfClean(c,o),themeSet,deco:c.deco==="on"||c.deco==="off"?c.deco:"",badge:Number.isInteger(c.badge)&&c.badge>=0&&c.badge<PF_ICONS.length?c.badge:27,font:str(c.font,80),textColor:hex(c.textColor),bgColor:hex(c.bgColor),frameColor:hex(c.frameColor),
-   backText:str(c.backText,60),backMode:["match","color","plain"].includes(c.backMode)?c.backMode:"match",pos:pfPosClean(c.pos)})
+   frame:["std","simple","double","bold","deco"].includes(c.frame)?c.frame:"std",shape:["rect","round","cut","pill","arch"].includes(c.shape)?c.shape:"rect",shield:["classic","pointed","crest","ribbon","round","hex"].includes(c.shield)?c.shield:"classic",emb:pfEmbClean(c.emb),stamp:pfStampClean(c.stamp),ic:pfIcClean(c.ic),tf:pfTfClean(c,o),themeSet,deco:c.deco==="on"||c.deco==="off"?c.deco:"",badge:Number.isInteger(c.badge)&&c.badge>=0&&c.badge<PF_ICONS.length?c.badge:27,font:str(c.font,80),textColor:hex(c.textColor),bgColor:hex(c.bgColor),frameColor:hex(c.frameColor),
+   backText:str(c.backText,60),backMode:"match",pos:pfPosClean(c.pos)})
  });
+ if(out.favoriteMode){for(const t in PF_TPL){const q=out.card.tf[t];if(!q.job&&!q.jobOther)q.job=[...PF_MODES[out.favoriteMode]].slice(0,14).join("")}out.favoriteMode=""}
+ return out;
 }
 let PF=null;
 /* テンプレートごとの入力欄。[キー,ラベル,入力例] */
 const PF_FIELDS={
- business:[["nickname","氏名・ニックネーム","ゲスト"],["titleBadge","肩書","カードデザイナー"],["affiliation","部署","制作部"],["snsId","連絡先 SNS ID","@example"],["favorite","好きなもの","和風デザイン"],["favoriteMode","得意モード",""],["bio","ひとこと","よろしくお願いします。"]],
- student:[["nickname","氏名","ゲスト"],["no","学籍番号",""],["affiliation","学科・クラス","デザイン科 2年A組"],["favoriteMode","得意分野",""],["favorite","推し・好きなもの","和風デザイン"],["titleBadge","役職・委員","図書委員"],["snsId","SNS ID","@example"],["bio","ひとこと","よろしくお願いします。"]],
- member:[["nickname","会員名","ゲスト"],["no","会員番号",""],["rank","ランク","レギュラー"],["kind","区分","一般会員"],["affiliation","所属支部","東京支部"],["favorite","推し枠","和風デザイン"],["titleBadge","称号","常連さん"],["favoriteMode","得意モード",""],["snsId","SNS ID","@example"],["bio","ひとこと","よろしくお願いします。"]],
- guild:[["nickname","冒険者名","ゲスト"],["titleBadge","二つ名","札使い"],["rank","ランク","見習い"],["job","職業・役職","冒険者"],["affiliation","ギルド・所属","おかっぱ堂"],["favoriteMode","得意モード",""],["snsId","SNS ID","@example"],["bio","自己紹介","よろしくお願いします。"]]};
+ business:[["nickname","氏名・ニックネーム","ゲスト"],["titleBadge","肩書","カードデザイナー"],["affiliation","部署","制作部"],["job","職業・役職",""],["snsId","連絡先 SNS ID","@example"],["favorite","好きなもの","和風デザイン"],["bio","ひとこと","よろしくお願いします。"],["title","見出し","入力すると上に表示"]],
+ student:[["nickname","氏名","ゲスト"],["no","学籍番号",""],["affiliation","学科・クラス","デザイン科 2年A組"],["job","得意分野",""],["favorite","推し・好きなもの","和風デザイン"],["titleBadge","役職・委員","図書委員"],["snsId","SNS ID","@example"],["bio","ひとこと","よろしくお願いします。"],["title","見出し","学生証"],["sub","右上の見出し","STUDENT CARD"]],
+ member:[["nickname","会員名","ゲスト"],["no","会員番号",""],["rank","ランク","レギュラー"],["kind","区分","一般会員"],["job","担当",""],["affiliation","発行窓口","本部窓口"],["favorite","推し枠","和風デザイン"],["titleBadge","称号","常連さん"],["snsId","SNS ID","@example"],["bio","ひとこと","よろしくお願いします。"],["title","帯の見出し","MEMBERS CARD"],["sub","帯の右側の見出し","会員証"]],
+ guild:[["nickname","冒険者名","ゲスト"],["titleBadge","二つ名","札使い"],["rank","ランク","見習い"],["job","職業・役職",""],["affiliation","ギルド・所属","おかっぱ堂"],["snsId","SNS ID","@example"],["bio","自己紹介","よろしくお願いします。"],["title","見出し","ギルドカード"]]};
+const PF_TITLE={business:["",""],student:["学生証","STUDENT CARD"],member:["MEMBERS CARD","会員証"],guild:["ギルドカード",""]};
+const PF_JOBS={business:["会社員","個人事業主","デザイナー","エンジニア","営業","企画","店長","学生"],student:["国語","数学","理科","社会","英語","美術","音楽","体育"],member:["一般","幹事","運営スタッフ","広報","会計","会長"],guild:["冒険者","剣士","魔法使い","僧侶","盗賊","鍛冶師","商人","ギルドマスター"]};
+const PF_OTHER="その他";
+/* 紋章のプリセット。[名前,形,図柄の名前,地の色,縁の色,図柄の色] */
+const PF_EMBS=[["標準","classic","","","",""],["王国","classic","剣","#2f5fa8","#3a2a12","#ffffff"],["騎士団","pointed","王冠","#9c2f2f","#3a1a12","#f6e2a8"],["学術院","crest","本","#2f6b4f","#1f3a2b","#ffffff"],["商会","hex","コイン","#6b4a9c","#2a1c40","#f6e2a8"],["祝祭","ribbon","星","#c58a12","#4a3216","#ffffff"]];
 const PF_IDLABEL={business:"ID番号",student:"学籍番号",member:"会員番号",guild:"登録番号"};
-const PF_MAX={nickname:16,titleBadge:14,snsId:30,bio:90,affiliation:20,favorite:20,no:20,rank:12,kind:12,job:14};
-const PF_CARDKEY=["affiliation","favorite"],PF_TFKEY=["no","rank","kind","job"];
+const PF_MAX={nickname:16,titleBadge:14,snsId:30,bio:90,affiliation:20,favorite:20,no:20,rank:12,kind:12,job:14,title:16,sub:14};
+const PF_CARDKEY=["affiliation","favorite"],PF_TFKEY=["no","rank","kind","job","title","sub"];
 const pfGet=k=>PF_CARDKEY.includes(k)?PF.card[k]:PF_TFKEY.includes(k)?PF.card.tf[PF.cardTemplate][k]:PF[k];
 function pfSet(k,v){if(PF_MAX[k])v=[...v].slice(0,PF_MAX[k]).join("");if(PF_CARDKEY.includes(k))PF.card[k]=v;else if(PF_TFKEY.includes(k))PF.card.tf[PF.cardTemplate][k]=v;else PF[k]=v}
-function pfValues(o){const T=o.card.tf[o.cardTemplate];return{no:T.no||(o.card.showId?pfShortId(o.accountId):"非表示"),rank:T.rank||(o.cardTemplate==="member"?"レギュラー":"見習い"),kind:T.kind||"一般会員",job:T.job||"冒険者",mode:o.favoriteMode?PF_MODES[o.favoriteMode]:"未設定",aff:o.card.affiliation||"未設定",fav:o.card.favorite||"未設定"}}
-const PF_IDS={nickname:"Nick",titleBadge:"Badge",no:"No",rank:"Rank",kind:"Kind",job:"Job",affiliation:"Aff",favorite:"Fav",snsId:"Sns",favoriteMode:"Mode",bio:"Bio"};
+function pfValues(o){const T=o.card.tf[o.cardTemplate];return{no:T.no||(o.card.showId?pfShortId(o.accountId):"非表示"),rank:T.rank||(o.cardTemplate==="member"?"レギュラー":"見習い"),kind:T.kind||"一般会員",job:T.job||(o.cardTemplate==="guild"?"冒険者":"未設定"),aff:o.card.affiliation||"未設定",fav:o.card.favorite||"未設定"}}
+const PF_IDS={nickname:"Nick",titleBadge:"Badge",no:"No",rank:"Rank",kind:"Kind",job:"Job",affiliation:"Aff",favorite:"Fav",snsId:"Sns",bio:"Bio",title:"Title",sub:"Sub"};
 function pfFieldsBuild(root,pre,cls){
- root.innerHTML=Object.entries(PF_IDS).map(([k,n])=>`<label class="${cls}" data-fk="${k}"><span></span>${k==="bio"?`<textarea id="${pre}${n}" maxlength="90" rows="3"></textarea>`:k==="favoriteMode"?`<select id="${pre}${n}">${[["","指定なし"],...Object.entries(PF_MODES).filter(e=>e[0])].map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select>`:`<input type="text" id="${pre}${n}" maxlength="${PF_MAX[k]}" autocomplete="off">`}</label>`).join("");
- root.addEventListener("input",e=>{const l=e.target.closest("[data-fk]");if(!l)return;pfSet(l.dataset.fk,e.target.value);pfChange()});
+ root.innerHTML=Object.entries(PF_IDS).map(([k,n])=>k==="job"?`<div class="${cls}" data-fk="job"><span></span><select id="${pre}${n}"></select><input type="text" id="${pre}${n}Text" maxlength="${PF_MAX.job}" autocomplete="off" placeholder="自由に入力" hidden></div>`:`<label class="${cls}" data-fk="${k}"><span></span>${k==="bio"?`<textarea id="${pre}${n}" maxlength="90" rows="3"></textarea>`:`<input type="text" id="${pre}${n}" maxlength="${PF_MAX[k]}" autocomplete="off">`}</label>`).join("");
+ root.addEventListener("input",e=>{const l=e.target.closest("[data-fk]");if(!l||e.target.tagName==="SELECT")return;pfSet(l.dataset.fk,e.target.value);pfChange()});
+ root.addEventListener("change",e=>{const el=e.target;if(el.tagName!=="SELECT")return;const T=PF.card.tf[PF.cardTemplate],other=el.value===PF_OTHER;T.jobOther=other;T.job=other?"":el.value;pfChange();pfFieldsSync(root);if(other)el.nextElementSibling.focus()});
 }
 function pfFieldsSync(root){
- const tpl=PF.cardTemplate,list=PF_FIELDS[tpl],map=new Map([...root.children].map(l=>[l.dataset.fk,l]));
+ const tpl=PF.cardTemplate,list=PF_FIELDS[tpl],map=new Map([...root.children].map(l=>[l.dataset.fk,l])),changed=root.dataset.fs!==tpl;
  for(const l of map.values())l.hidden=!list.some(f=>f[0]===l.dataset.fk);
- if(root.dataset.fs!==tpl){root.dataset.fs=tpl;for(const[k]of list)root.append(map.get(k))}
- for(const[k,label,ph]of list){const l=map.get(k),el=l.lastElementChild;l.firstElementChild.textContent=label;if(el.tagName!=="SELECT")el.placeholder=k==="no"?pfShortId(PF.accountId):ph;if(el.value!==pfGet(k))el.value=pfGet(k)}
+ if(changed){root.dataset.fs=tpl;for(const[k]of list)root.append(map.get(k));
+  map.get("job").children[1].innerHTML=[["","指定なし"],...PF_JOBS[tpl].map(v=>[v,v]),[PF_OTHER,PF_OTHER]].map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}
+ for(const[k,label,ph]of list){const l=map.get(k);l.firstElementChild.textContent=label;
+  if(k==="job"){const[,sel,inp]=l.children,T=PF.card.tf[tpl],other=T.jobOther||(!!T.job&&!PF_JOBS[tpl].includes(T.job));sel.value=other?PF_OTHER:T.job;sel.setAttribute("aria-label",label);inp.hidden=!other;inp.setAttribute("aria-label",label+"を入力");if(inp.value!==(other?T.job:""))inp.value=other?T.job:"";continue}
+  const el=l.lastElementChild;el.placeholder=k==="no"?pfShortId(PF.accountId):ph;if(el.value!==pfGet(k))el.value=pfGet(k)}
 }
 function pfTfClean(c,o){const out={},src=c.tf&&typeof c.tf==="object"?c.tf:null;
  for(const t in PF_TPL){const q=src&&src[t]&&typeof src[t]==="object"?src[t]:{},s=(v,n)=>typeof v==="string"?[...v].slice(0,n).join(""):"";
-  out[t]={iconOn:q.iconOn!==false,photo:q.photo==="photo"||q.photo==="square"?q.photo:t==="student"?"photo":"square",no:s(q.no,20),rank:s(q.rank,12),kind:s(q.kind,12),job:s(q.job,14)}}
+  const fr=t==="business"?["std","letter","simple","double","bold","deco"]:["std","simple","double","bold","deco"],sh=["rect","round","cut","pill","arch"];
+  out[t]={frame:fr.includes(q.frame)?q.frame:fr.includes(c.frame)?c.frame:"std",shape:sh.includes(q.shape)?q.shape:sh.includes(c.shape)?c.shape:"rect",jobOther:q.jobOther===true,title:s(q.title,16),sub:s(q.sub,14),iconOn:q.iconOn!==false,photo:q.photo==="photo"||q.photo==="square"?q.photo:t==="student"?"photo":"square",no:s(q.no,20),rank:s(q.rank,12),kind:s(q.kind,12),job:s(q.job,14)}}
  if(!src&&o.cardTemplate==="guild"&&typeof c.favorite==="string")out.guild.rank=[...c.favorite].slice(0,12).join(""); /* 以前は推し欄をランクに使っていた */
  return out}
 function pfIcClean(q){q=q&&typeof q==="object"?q:{};const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:"";return{bg:["theme","solid","grad","none"].includes(q.bg)?q.bg:"",fr:["none","single","double","round","circle","shield"].includes(q.fr)?q.fr:"",bgColor:hex(q.bgColor),frColor:hex(q.frColor),fgColor:hex(q.fgColor)}}
+function pfEmbClean(q){q=q&&typeof q==="object"?q:{};const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:"";return{bg:hex(q.bg),edge:hex(q.edge),fg:hex(q.fg)}}
+function pfStampClean(q){q=q&&typeof q==="object"?q:{};const n=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d;
+ return{on:q.on===true,text:typeof q.text==="string"?[...q.text].slice(0,8).join(""):"認定",shape:["circle","square","oval","seal"].includes(q.shape)?q.shape:"circle",line:["single","double","dashed"].includes(q.line)?q.line:"double",color:/^#[0-9a-f]{6}$/i.test(q.color)?q.color:"#b4232a",angle:n(q.angle,-45,45,-15),size:n(q.size,60,160,100),x:n(q.x,8,92,85),y:n(q.y,12,88,63)}}
 function pfPosClean(p){const out={};if(p&&typeof p==="object")for(const t in PF_TPL){const q=p[t];if(!q||typeof q!=="object")continue;for(const k of["av","name","bio"]){const a=q[k];if(Array.isArray(a)&&Number.isFinite(a[0])&&Number.isFinite(a[1]))(out[t]=out[t]||{})[k]=[Math.max(-700,Math.min(700,a[0])),Math.max(-700,Math.min(700,a[1]))]}}return out}
 function pfSave(){try{localStorage.setItem(PF_KEY,JSON.stringify(PF));return true}catch(e){return false}}
 function pfLoad(){
@@ -11074,9 +11104,10 @@ function pfWrap(g,t,x,y,w,size,lh,max,fam,col,center){
  lines.forEach((l,i)=>{let px=center?x-sum(l)/2:x;const py=y+i*lh;for(const k of l){if(typeof k==="string"){g.font=`500 ${size}px ${fam}`;g.fillStyle=col;g.textAlign="left";g.textBaseline="alphabetic";g.fillText(k,px,py)}else pfMark(g,k,px+md/2,py-size*.36,md);px+=wd(k);g.font=`500 ${size}px ${fam}`}});
 }
 async function pfDraw(cv,o,side){
- const [W,H]=PF_RATIO[o.card.ratio],tpl=o.cardTemplate,T=o.card.tf[tpl],shp=o.card.shape,col=o.themeColor;
+ const tpl=o.cardTemplate,T=o.card.tf[tpl];o=Object.assign({},o,{card:Object.assign({},o.card,{frame:T.frame,shape:T.shape})}); /* 枠はテンプレートごと */
+ const [W,H]=PF_RATIO[o.card.ratio],shp=T.shape,col=o.themeColor,ttl=T.title||PF_TITLE[tpl][0],sub=T.sub||PF_TITLE[tpl][1];
  const name=o.nickname.trim()||"ゲスト",id=pfShortId(o.accountId),since=pfDate(o.createdAt),V=pfValues(o);
- const words=[name,o.titleBadge,o.bio,o.card.affiliation,o.card.favorite,o.card.backText,T.no,T.rank,T.kind,T.job].join("")+"ABC学生証会員ギルドカード";
+ const words=[name,o.titleBadge,o.bio,o.card.affiliation,o.card.favorite,o.card.backText,T.no,T.rank,T.kind,T.job,ttl,sub,o.card.stamp.text].join("")+"ABC学生証会員ギルドカード";
  try{await Promise.race([Promise.all([...(o.card.font?[document.fonts.load(font(800,40,o.card.font),words),document.fonts.load(font(500,40,o.card.font),words)]:[]),document.fonts.load('800 40px "M PLUS Rounded 1c"',words),document.fonts.load('700 40px "Shippori Mincho"',words)]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
  const buf=document.createElement("canvas");buf.width=W;buf.height=H;const g=buf.getContext("2d");
  if(!g.roundRect)g.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
@@ -11109,18 +11140,36 @@ async function pfDraw(cv,o,side){
   else if(fs==="simple")stroke(18,fc,12);
   else if(fs==="double"){stroke(14,fc,10);stroke(34,fc,4)}
   else if(fs==="bold")stroke(18,fc,36);
+  else if(fs==="deco"&&tpl==="student"){g.save();path(0);const in0=new Path2D();g.clip();path(34);g.rect(W,0,-W,H);g.clip("evenodd");g.fillStyle="#fff";g.fillRect(0,0,W,H);for(let i=-H;i<W;i+=40)line(i,H,i+H,0,fc,16);g.restore();stroke(34,fc,5);stroke(4,fc,8)}
+  else if(fs==="deco"&&tpl==="member"){const gold=own||"#b8923c";stroke(14,gold,16);stroke(32,gold,3);g.save();g.setLineDash([0,26]);g.lineCap="round";stroke(46,gold,9);g.restore()}
   else if(fs==="deco"){stroke(16,fc,8);g.save();g.setLineDash([2,18]);g.lineCap="round";stroke(34,fc,7);g.restore();stroke(48,fc,3);
    for(const[x,y]of[[W/2,48],[W/2,H-48],[48,H/2],[W-48,H/2]]){g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=fc;g.fillRect(-13,-13,26,26);g.strokeStyle="#fff";g.lineWidth=3;g.strokeRect(-7,-7,14,14);g.restore()}}
   if(pfDeco(o)){
    if(tpl==="guild"){const i=rect?(fs==="std"?38:48):{round:40,cut:52,pill:72,arch:62}[shp],k=rect?1:.55;four(i,(x,y,dx,dy)=>orn(x,y,dx,dy,k,own||"#5c3f18","#e2bd6c"))}
-   else{const i=rect?46:{round:52,cut:62,pill:84,arch:70}[shp];four(i,(x,y,dx,dy)=>{g.beginPath();g.moveTo(x,y+60*dy);g.lineTo(x,y);g.lineTo(x+60*dx,y);g.lineCap="square";g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=14;g.stroke();g.strokeStyle=fc;g.lineWidth=8;g.stroke();dot(x+18*dx,y+18*dy,11,"rgba(255,255,255,.9)");dot(x+18*dx,y+18*dy,7,fc)})}}};
- const done=()=>{frame();if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext("2d");c.clearRect(0,0,W,H);c.drawImage(buf,0,0)};
- const shield=(cx,cy,k)=>{g.save();g.translate(cx,cy);g.scale(k,k);g.lineJoin="round";const s=o.card.shield,edge="#4a3216";
+   else{const i=rect?(tpl==="student"?22:46):{round:52,cut:62,pill:84,arch:70}[shp],ks=tpl==="student"?.75:1,halo="rgba(255,255,255,.9)";four(i,(x,y,dx,dy)=>{g.save();g.translate(x,y);g.scale(dx*ks,dy*ks);g.lineJoin="round";
+    if(tpl==="student"){const p=new Path2D("M0 0H64L0 64Z");g.strokeStyle=halo;g.lineWidth=8;g.stroke(p);g.fillStyle=fc;g.fill(p);line(10,28,28,10,halo,4)}
+    else if(tpl==="member"){for(const[a,b,r]of[[14,14,17],[46,10,9],[10,46,9]]){const p=new Path2D(`M${a} ${b-r}L${a+r} ${b}L${a} ${b+r}L${a-r} ${b}Z`);g.strokeStyle=halo;g.lineWidth=7;g.stroke(p);g.fillStyle=fc;g.fill(p)}}
+    else{for(const p of[new Path2D("M0 60V0H60"),new Path2D("M14 40V14H40")]){g.strokeStyle=halo;g.lineWidth=9;g.stroke(p);g.strokeStyle=fc;g.lineWidth=4;g.stroke(p)}}
+    g.restore()})}}};
+ const stamp=()=>{const q=o.card.stamp;if(!q.on)return;const t=q.text||"認定",c=q.color,k=q.size/100,wide=q.shape==="square"||q.shape==="oval";
+  g.save();g.translate(W*q.x/100,H*q.y/100);g.rotate(q.angle*Math.PI/180);g.scale(k,k);g.globalAlpha=.88;
+  const w=wide?250:210,h=wide?150:210;
+  const ring=(d,lw,dash)=>{g.beginPath();if(q.shape==="circle")g.arc(0,0,105-d,0,7);else if(q.shape==="oval")g.ellipse(0,0,w/2-d,h/2+8-d,0,0,7);else if(q.shape==="seal"){for(let i=0;i<=48;i++){const a=i*Math.PI/24,r=(i%2?98:112)-d;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(r,0)}g.closePath()}else g.roundRect(-w/2+d,-h/2+d,w-d*2,h-d*2,18);
+   g.setLineDash(dash?[14,10]:[]);g.strokeStyle=c;g.lineWidth=lw;g.stroke()};
+  if(q.line==="double"){ring(0,8);ring(15,4)}else if(q.line==="dashed")ring(4,8,true);else ring(0,10);
+  g.setLineDash([]);const chars=[...t],mw=q.shape==="seal"?140:wide?200:150,two=chars.length>4&&!wide;
+  if(two){const n=Math.ceil(chars.length/2);fit(chars.slice(0,n).join(""),0,-6,mw,52,800,S,c,"center");fit(chars.slice(n).join(""),0,50,mw,52,800,S,c,"center")}
+  else fit(t,0,22,mw,chars.length>2?58:70,800,S,c,"center");
+  g.restore()};
+ const done=()=>{frame();if(tpl==="guild"&&side!=="back")stamp();if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext("2d");c.clearRect(0,0,W,H);c.drawImage(buf,0,0)};
+ const shield=(cx,cy,k)=>{g.save();g.translate(cx,cy);g.scale(k,k);g.lineJoin="round";const s=o.card.shield,E=o.card.emb,edge=E.edge||"#4a3216",col=E.bg||o.themeColor;
   const draw=(d,fill,st,lw)=>{const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(st){g.strokeStyle=st;g.lineWidth=lw;g.stroke(p)}};
   if(s==="crest"){dot(0,6,128,edge);dot(0,6,116,"#e2bd6c");dot(0,6,104,edge);dot(0,6,94,col);for(let a=0;a<16;a++){const t=a*Math.PI/8;dot(Math.cos(t)*139,6+Math.sin(t)*139,a%4?7:13,edge)}}
   else if(s==="pointed"){draw("M0 -138C34 -112 74 -104 112 -112L108 0C102 74 54 118 0 146C-54 118 -102 74 -108 0L-112 -112C-74 -104 -34 -112 0 -138Z",col,edge,12);draw("M0 -116C28 -96 58 -90 90 -92L87 -2C82 56 46 94 0 120C-46 94 -82 56 -87 -2L-90 -92C-58 -90 -28 -96 0 -116Z",null,"#e2bd6c",4)}
+  else if(s==="round"){dot(0,6,128,edge);dot(0,6,112,col);g.beginPath();g.arc(0,6,98,0,7);g.strokeStyle="#e2bd6c";g.lineWidth=4;g.stroke()}
+  else if(s==="hex")draw("M0 -134L118 -66V78L0 146L-118 78V-66Z",col,edge,12);
   else draw("M-105 -110H105V20Q95 100 0 135Q-95 100 -105 20Z",col,edge,12);
-  pfIconDraw(g,o.card.badge,-122,-124,244,col,true,"#fff");
+  pfIconDraw(g,o.card.badge,-122,-124,244,col,true,E.fg||"#fff");
   if(s==="ribbon"){draw("M-112 62L-158 70L-138 94L-158 120L-92 108Z","#8a2f2f",edge,7);draw("M112 62L158 70L138 94L158 120L92 108Z","#8a2f2f",edge,7);draw("M-116 56Q0 100 116 56L118 104Q0 148 -118 104Z","#a83c3c",edge,8);draw("M-96 76Q0 108 96 76",null,"#e2bd6c",4)}
   g.restore()};
  const parchment=()=>{const gr=g.createRadialGradient(W/2,H/2,100,W/2,H/2,W*.65);gr.addColorStop(0,"#f3e4bd");gr.addColorStop(.75,"#e3c98f");gr.addColorStop(1,"#b08a4e");box(0,0,W,H,0,bgc(gr));
@@ -11136,15 +11185,16 @@ async function pfDraw(cv,o,side){
   if(tpl==="business"){
    box(0,0,W,H,0,bgc("#fdfcf9"));stripes(col,.04,46);
    g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.lineTo(360,0);g.lineTo(0,360);g.fill();g.beginPath();g.moveTo(W,H);g.lineTo(W-360,H);g.lineTo(W,H-360);g.fill();
-   line(160,H-170,W-440,H-170,"#d8d3c8",2);if(rect)box(70,60,W-140,H-120,8,null,"#d8d3c8",3);
+   if(ttl)fit(ttl,W/2,100,700,34,800,F,col,"center");
+   line(160,H-170,W-160,H-170,"#d8d3c8",2);if(rect)box(70,60,W-140,H-120,8,null,"#d8d3c8",3);
    await emblem(110,230,{circle:true});text(ink("#222"),470+down,546+down,662+down,2);line(W/2-220,582+down,W/2+220,582+down,col,4);credit(W/2,H-100,ink("#8a8478"),"center");
   }else if(tpl==="student"){
    box(0,0,W,H,0,bgc("#eef5fb"));stripes(col,.06,52);band(0,150,col);band(162,8,col);band(H-130,130,col);
-   fit("学生証",W/2,104,500,68,800,F,"#fff","center");box(110,215,W-220,H-390,20,"#fff","#b7c9dc",4);box(130,235,W-260,H-430,12,null,"#dce8f4",3);
+   fit(ttl,W/2,104,W-400,68,800,F,"#fff","center");box(110,215,W-220,H-390,20,"#fff","#b7c9dc",4);box(130,235,W-260,H-430,12,null,"#dce8f4",3);
    await emblem(262,150,{circle:true,ring:"#b7c9dc"});text(ink("#1c2a3a"),508+down,582+down,652+down,2);credit(W/2,H-55,"#fff","center");
   }else if(tpl==="member"){
    box(0,0,W,H,0,bgc("#2b2420"));g.save();g.globalAlpha=.16;for(let y=24;y<H;y+=44)for(let x=24+(y%88?22:0);x<W;x+=44)dot(x,y,3,col);g.restore();
-   band(78,130,"#16120f");band(222,14,col);fit("MEMBERS CARD",W/2,312,700,62,800,F,"#f6ecd8","center");line(W/2-300,340,W/2+300,340,col,4);
+   band(78,130,"#16120f");band(222,14,col);fit(ttl,W/2,312,700,62,800,F,"#f6ecd8","center");line(W/2-300,340,W/2+300,340,col,4);
    box(120,372,W-240,140,12,"#f6ecd8",col,5);g.save();g.globalAlpha=.12;for(let x=130;x<W-130;x+=26)line(x,502,x+60,382,col,6);g.restore();
    fit("NAME",150,414,200,26,800,F,"#8a6f4d");fit(name,W/2,477,W-540,74,800,F,ink("#3a2c1c"),"center");
    if(T.iconOn)await pfAvatar(g,o,W-330,388,108,108,{r:18});
@@ -11152,15 +11202,17 @@ async function pfDraw(cv,o,side){
    pfWrap(g,o.card.backText,W/2,640,W-440,38,54,2,F,o.card.textColor||"#f6ecd8",true);
    fit(V.no,130,H-92,460,28,700,F,"#c9b48e");credit(W-130,H-92,"#c9b48e");
   }else{
-   parchment();fit("ギルドカード",W/2,138,600,56,700,S,ink("#3a2610"),"center");line(420,166,W-420,166,"#8a6a34",3);
+   parchment();fit(ttl,W/2,138,600,56,700,S,ink("#3a2610"),"center");line(420,166,W-420,166,"#8a6a34",3);
    g.save();g.globalAlpha=.16;g.strokeStyle="#5c3f18";g.lineWidth=5;for(const r of[170,230,250]){g.beginPath();g.arc(W/2,340,r,0,7);g.stroke()}for(let a=0;a<12;a++){const t=a*Math.PI/6;line(W/2+Math.cos(t)*170,340+Math.sin(t)*170,W/2+Math.cos(t)*250,340+Math.sin(t)*250,"#5c3f18",4)}g.restore();
    shield(W/2,330,.85);text(ink("#2c1c0a"),562,634,700,2);credit(W/2,H-88,ink("#3a2610"),"center",S);
   }
   return done();
  }
  if(tpl==="business"){
-  box(0,0,W,H,0,bgc("#fdfcf9"));box(0,0,26,H,0,col);if(rect)box(56,50,W-106,H-100,10,null,"#d8d3c8",2);
-  const L=120+safe,R=W-110-safe,x=T.iconOn?L+300:L,w=R-x;
+  box(0,0,W,H,0,bgc("#fdfcf9"));const letter=o.card.frame==="letter";if(letter)box(0,0,26,H,0,col);
+  if(rect){if(letter)box(56,50,W-106,H-100,10,null,"#d8d3c8",2);else if(o.card.frame==="std"){box(34,34,W-68,H-68,4,null,o.card.frameColor||col,4);box(48,48,W-96,H-96,2,null,"#d8d3c8",2)}}
+  if(ttl)fit(ttl,W-110-safe,100,600,30,800,F,col,"right");
+  const L=110+safe,R=W-110-safe,x=T.iconOn?L+300:L,w=R-x;
   await av(L,120,250,250,{circle:true});
   if(o.titleBadge||o.card.affiliation)fit([o.card.affiliation,o.titleBadge].filter(Boolean).join("　"),x,170,w,34,700,F,col);
   nm(x,265,w,92,800,F,"#222");
@@ -11168,17 +11220,17 @@ async function pfDraw(cv,o,side){
   line(L,420,R,420,col,3);
   bw(bio,L,480,R-L,38,54,3,F,"#33302a");
   const y=H-220,half=(R-L)/2;line(L,y-60,R,y-60,"#d8d3c8",2);
-  row("得意モード",V.mode,L,y,half-30,"#8a8478","#222",F);row("好きなもの",V.fav,L+half,y,half,"#8a8478","#222",F);
+  row("職業・役職",V.job,L,y,half-30,"#8a8478","#222",F);row("好きなもの",V.fav,L+half,y,half,"#8a8478","#222",F);
   if(o.card.showId)fit(id,L+safe,H-90,400,26,700,F,"#8a8478");
   credit(R-safe,H-90,"#8a8478");
  }else if(tpl==="student"){
   box(0,0,W,H,0,bgc("#eef5fb"));box(0,0,W,170,0,col);
-  fit("学生証",80+safe*2,116,400,72,800,F,"#fff");fit("STUDENT CARD",W-80-safe*2,108,600,32,700,F,"#fff","right");
+  fit(ttl,100+safe*2,116,W*.5,72,800,F,"#fff");fit(sub,W-100-safe*2,108,W*.3,32,700,F,"#fff","right");
   const L=70+safe,R=W-70-safe,tall=T.photo==="photo",pw=tall?300:340,ph=tall?400:340;
   let x=L+20,w=R-L-40;
   if(T.iconOn){box(L,212,390,460,14,"#fff","#b7c9dc",3);await av(L+(390-pw)/2,212+(422-ph)/2,pw,ph,{r:8});fit("登録 "+since,L+195,654,340,26,700,F,"#52667c","center");x=L+430;w=R-x}
   const cell=(label,val,y,size)=>{fit(label,x,y,200,28,700,F,"#52667c");if(val===null)nm(x+220,y+4,w-220,size,800,F,"#1c2a3a");else fit(val,x+220,y+4,w-220,size,800,F,ink("#1c2a3a"));line(x,y+28,x+w,y+28,"#b7c9dc",2)};
-  cell("氏名",null,275,62);cell("学籍番号",V.no,370,40);cell("学科・クラス",V.aff,455,40);cell("得意分野",V.mode,540,40);cell("推し・好き",V.fav,625,40);
+  cell("氏名",null,275,62);cell("学籍番号",V.no,370,40);cell("学科・クラス",V.aff,455,40);cell("得意分野",V.job,540,40);cell("推し・好き",V.fav,625,40);
   box(L,690,R-L,H-730,14,"#fff","#b7c9dc",3);
   if(o.titleBadge)fit(o.titleBadge,L+40,735,600,30,800,F,col);
   fit((T.iconOn?"":"登録 "+since+"　")+o.snsId,R-40,735,560,28,500,F,"#52667c","right");
@@ -11188,30 +11240,39 @@ async function pfDraw(cv,o,side){
   if(rect){box(0,0,W,H,0,"#2b2420");box(30,30,W-60,H-60,56,bgc("#f6ecd8"),col,12);box(56,56,W-112,H-112,40,null,col,3)}else box(0,0,W,H,0,bgc("#f6ecd8"));
   g.save();g.beginPath();g.roundRect(rect?56:0,56,rect?W-112:W,H-112,40);g.clip();band(108,142,col);band(262,12,col);g.restore();
   const L=120+safe,R=W-120-safe;
-  fit("MEMBERS CARD",L-10+safe,206,760,78,800,F,"#fff8e8");fit("会員証",R+10-safe,202,300,56,800,F,"#fff8e8","right");
+  fit(ttl,L-10+safe,206,(R-L)*.62,78,800,F,"#fff8e8");fit(sub,R+10-safe,202,(R-L)*.28,56,800,F,"#fff8e8","right");
   const tall=T.photo==="photo",pw=tall?216:270,ph=tall?288:270,x=T.iconOn?L+pw+50:L,w=R-x;
   await av(L,310,pw,ph,{r:30});
   if(o.titleBadge){g.font=`800 32px ${F}`;const tw=Math.min(700,g.measureText(o.titleBadge).width+48);box(x,308,tw,54,27,col);fit(o.titleBadge,x+24,346,tw-48,32,800,F,"#fff")}
   nm(x,456,w,88,800,F,"#3a2c1c");
   const c2=x+Math.round(w*.56),lc="#8a6f4d",vc="#3a2c1c";
-  row("会員番号",V.no,x,525,c2-x-20,lc,vc,F,170);row("入会日",since,c2,525,R-c2,lc,vc,F,140);
-  row("ランク",V.rank,x,586,c2-x-20,lc,vc,F,170);row("区分",V.kind,c2,586,R-c2,lc,vc,F,140);
-  row("推し枠",V.fav,L,662,(R-L)/2-20,lc,vc,F,170);row("所属支部",V.aff,L+(R-L)/2,662,(R-L)/2,lc,vc,F,170);
-  line(L,694,R,694,"#c9b48e",3);
-  bw(bio,L,746,R-L-480,34,48,H>940?3:2,F,vc);
+  row("会員番号",V.no,x,520,c2-x-20,lc,vc,F,170);row("入会日",since,c2,520,R-c2,lc,vc,F,140);
+  row("ランク",V.rank,x,578,c2-x-20,lc,vc,F,170);row("区分",V.kind,c2,578,R-c2,lc,vc,F,140);
+  const half=(R-L)/2;row("担当",V.job,L,642,half-30,lc,vc,F,170);row("発行窓口",V.aff,L+half,642,half,lc,vc,F,170);
+  row("推し枠",V.fav,L,698,R-L,lc,vc,F,170);
+  line(L,724,R,724,"#c9b48e",3);
+  bw(bio,L,774,R-L-480,34,48,H>940?3:2,F,vc);
   fit(o.snsId,R-safe,H-135,420,28,500,F,lc,"right");credit(R-safe,H-90,lc);
  }else{
   parchment();const L=120+safe,R=W-120-safe;
-  fit("ギルドカード",W/2,140,700,58,700,S,ink("#3a2610"),"center");line(380,168,W-380,168,"#8a6a34",3);
-  if(T.iconOn){const p=off("av");box(L-14+p[0],216+p[1],316,316,18,"#4a3216");await av(L,230,288,288,{r:10,ring:"#4a3216"})}
-  shield(W-230-safe,330,1);
-  const x=T.iconOn?L+360:L,w=W-390-safe-x;
-  fit(o.titleBadge,x,250,w,36,700,S,"#6d4a12");
-  nm(x,340,w,90,700,S,"#2c1c0a");
-  row("ランク",V.rank,x,420,w,"#6d5026","#2c1c0a",S,220);row("職業・役職",V.job,x,485,w,"#6d5026","#2c1c0a",S,220);row("得意モード",V.mode,x,550,w,"#6d5026","#2c1c0a",S,220);
-  row("ギルド・所属",V.aff,L,622,700,"#6d5026","#2c1c0a",S,220);row("登録日",since,W/2+120,622,R-W/2-120,"#6d5026","#2c1c0a",S);
+  fit(ttl,W/2,140,700,58,700,S,ink("#3a2610"),"center");line(380,168,W-380,168,"#8a6a34",3);
+  /* 中央の列に文字をそろえ、左右に写真と紋章を同じ余白で置く */
+  const crow=(label,val,cx,y,w)=>{g.font=`700 28px ${S}`;const a=g.measureText(label).width+24;g.font=`700 38px ${S}`;const v=Math.min(g.measureText(val).width,w-a),x0=cx-(a+v)/2;fit(label,x0,y,a,28,700,S,"#6d5026");fit(val,x0+a,y,v+2,38,700,S,ink("#2c1c0a"))};
+  const cname=(y,w,size)=>{const p=off("name");fit(name,W/2+p[0],y+p[1],w,size,700,S,ink("#2c1c0a"),"center")};
+  if(T.iconOn){const m=132+safe,s0=290,p=off("av");box(m+p[0],232+p[1],s0+28,s0+28,18,"#4a3216");await av(m+14,246,s0,s0,{r:10,ring:"#4a3216"});
+   shield(W-m-(s0+28)/2,391,1.05);
+   const w=W-2*(m+s0+28)-60;
+   fit(o.titleBadge,W/2,250,w,36,700,S,"#6d4a12","center");cname(340,w,88);
+   crow("ランク",V.rank,W/2,420,w);crow("職業・役職",V.job,W/2,485,w);crow("ギルド・所属",V.aff,W/2,550,w);
+   crow("登録日",since,W/2,620,w);
+  }else{
+   shield(W/2,292,.68);
+   fit(o.titleBadge,W/2,428,900,32,700,S,"#6d4a12","center");cname(502,R-L,76);
+   crow("ランク",V.rank,W/2-(R-L)/4,566,(R-L)/2-30);crow("職業・役職",V.job,W/2+(R-L)/4,566,(R-L)/2-30);
+   crow("ギルド・所属",V.aff,W/2-(R-L)/4,622,(R-L)/2-30);crow("登録日",since,W/2+(R-L)/4,622,(R-L)/2-30);
+  }
   line(L,655,R,655,"#8a6a34",3);
-  bw(bio,L,712,R-L,38,52,H>940?3:2,S,"#2c1c0a");
+  {const p=off("bio");pfWrap(g,bio,W/2+p[0],712+p[1],R-L,38,52,H>940?3:2,S,ink("#2c1c0a"),true)}
   if(o.card.showId)fit(id,182+safe,H-90,360,28,700,S,ink("#3a2610"));
   fit(o.snsId,W/2,H-90,420,28,500,S,ink("#3a2610"),"center");
   credit(W-182-safe,H-90,ink("#3a2610"),"right",S);
@@ -11304,11 +11365,13 @@ function ykSync(){
  pfFieldsSync($("ykFields"));const T=c.tf[PF.cardTemplate];
  if($("ykBackText").value!==c.backText)$("ykBackText").value=c.backText;
  $("ykShowId").checked=c.showId;$("ykShowLab").textContent=`カードに${PF_IDLABEL[PF.cardTemplate]}を載せる`;
- $("ykPhotoBox").hidden=!(T.iconOn&&(PF.cardTemplate==="student"||PF.cardTemplate==="member"));$("ykSecShield").hidden=PF.cardTemplate!=="guild";
+ $("ykPhotoBox").hidden=!(T.iconOn&&(PF.cardTemplate==="student"||PF.cardTemplate==="member"));$("ykSecShield").hidden=$("ykSecStamp").hidden=PF.cardTemplate!=="guild";
+ $("ykStampBox").hidden=!c.stamp.on;for(const b of v.querySelectorAll("[data-frame=letter]"))b.hidden=PF.cardTemplate!=="business";
+ for(const[id,k]of[["ykStText","text"],["ykStAngle","angle"],["ykStSize","size"],["ykStX","x"],["ykStY","y"]])if($(id).value!==String(c.stamp[k]))$(id).value=c.stamp[k];
  const press=(sel,f)=>{for(const b of v.querySelectorAll(sel))b.setAttribute("aria-pressed",f(b))};
  press("[data-tpl]",b=>b.dataset.tpl===PF.cardTemplate);press("[data-ratio]",b=>b.dataset.ratio===c.ratio);
- press("[data-frame]",b=>b.dataset.frame===c.frame);press("[data-corner]",b=>(b.dataset.corner==="1")===pfDeco(PF));
- press("[data-ion]",b=>(b.dataset.ion==="1")===T.iconOn);press("[data-photo]",b=>b.dataset.photo===T.photo);press("[data-shape]",b=>b.dataset.shape===c.shape);press("[data-shield]",b=>b.dataset.shield===c.shield);press("[data-icbg]",b=>b.dataset.icbg===c.ic.bg);press("[data-icfr]",b=>b.dataset.icfr===c.ic.fr);press("[data-col]",b=>b.dataset.col===PF.themeColor.toLowerCase());
+ press("[data-frame]",b=>b.dataset.frame===T.frame);press("[data-corner]",b=>(b.dataset.corner==="1")===pfDeco(PF));
+ press("[data-ion]",b=>(b.dataset.ion==="1")===T.iconOn);press("[data-photo]",b=>b.dataset.photo===T.photo);press("[data-shape]",b=>b.dataset.shape===T.shape);press("[data-shield]",b=>b.dataset.shield===c.shield);press("[data-icbg]",b=>b.dataset.icbg===c.ic.bg);press("[data-icfr]",b=>b.dataset.icfr===c.ic.fr);press("[data-son]",b=>(b.dataset.son==="1")===c.stamp.on);press("[data-stx]",b=>b.dataset.stx===c.stamp.text);press("[data-sshape]",b=>b.dataset.sshape===c.stamp.shape);press("[data-sline]",b=>b.dataset.sline===c.stamp.line);press("[data-col]",b=>b.dataset.col===PF.themeColor.toLowerCase());
  pfPickerSync($("ykAvs"));$("ykBadgeIc").value=c.badge;
  for(const s of ykCC)s();ykFontSync();
 }
@@ -11346,6 +11409,10 @@ function ykClose(reopen){$("ykView").hidden=true;document.body.classList.remove(
  if(reopen&&ykBackNw){nwOpen(nwHd);nwStep(2);nwExpand("nwYoko","nwYSub",true);nwExpand("nwIntro","nwPSub",true)}}
 function ykInit(){
  const v=$("ykView");
+ $("ykSkin").append($("skinBtn").lastElementChild.cloneNode(true));$("ykSkin").setAttribute("aria-label",$("skinBtn").getAttribute("aria-label"));
+ $("ykSkin").addEventListener("click",()=>{ykClose(false);$("skinBtn").click()});
+ $("ykNew").addEventListener("click",()=>{ykClose(false);showView("edit");$("hdNew").click()});
+ for(const b of v.querySelectorAll("[data-yktype]"))b.addEventListener("click",e=>{e.stopPropagation();const f=b.dataset.yktype;if(f==="yoko")return;ykClose(false);showView("edit");document.querySelector(`#fmtSw [data-f=${f}]`).click()});
  /* 縦向き画面のボタンの図柄をそのまま使う */
  for(const[a,b]of[["ykSizeBtn","hdSize"],["ykOutBtn","hdOut"],["ykGd","pvGd"],["ykZin","pvZin"],["ykZout","pvZout"],["ykMove","pvMove"]])$(a).innerHTML=$(b).innerHTML;
  [...$("ykSideSw").children].forEach((b,i)=>b.innerHTML=$("sideSw").children[i].innerHTML);
@@ -11357,6 +11424,10 @@ function ykInit(){
  ykColor($("ykTextCc"),"文字の色","textColor","#222222");
  ykColor($("ykFrameCc"),"枠線の色","frameColor","#2f6fb5");
  ykFontBuild();
+ for(const[id,k]of[["ykStText","text"],["ykStAngle","angle"],["ykStSize","size"],["ykStX","x"],["ykStY","y"]])$(id).addEventListener("input",()=>{PF.card.stamp[k]=k==="text"?[...$(id).value].slice(0,8).join(""):+$(id).value;pfChange()});
+ for(const[host,label,get,put]of[["ykEmBgCc","紋章の地の色",()=>PF.card.emb.bg||PF.themeColor,v=>PF.card.emb.bg=v],["ykEmEdCc","紋章の縁の色",()=>PF.card.emb.edge||"#4a3216",v=>PF.card.emb.edge=v],["ykEmFgCc","紋章の図柄の色",()=>PF.card.emb.fg||"#ffffff",v=>PF.card.emb.fg=v],["ykStCc","スタンプの色",()=>PF.card.stamp.color,v=>PF.card.stamp.color=v]]){
+  const ui=ccField({label,desc:"好きな色を自由に指定できます",save:"自己紹介カードに保存されます",get,set:h=>{const v=ccNorm(h);if(!v)return;put(v);ykChange()},snap:()=>JSON.stringify([PF.card.emb,PF.card.stamp.color]),restore:v=>{const[e,c]=JSON.parse(v);PF.card.emb=e;PF.card.stamp.color=c;ykChange()}});
+  $(host).append(ui.el);ykCC.push(ui.sync)}
  for(const[host,label,key,def]of[["ykIcBgCc","アイコンの背景色","bgColor",()=>PF.themeColor],["ykIcFrCc","アイコンの枠色","frColor",()=>pfShade(PF.themeColor,.6)],["ykIcFgCc","図柄の色","fgColor",()=>PF.card.ic.bg==="none"?PF.themeColor:"#ffffff"]]){
   const ui=ccField({label,desc:"好きな色を自由に指定できます",save:"自己紹介カードに保存されます",get:()=>PF.card.ic[key]||def(),set:h=>{const v=ccNorm(h);if(!v)return;PF.card.ic[key]=v;if(key==="bgColor"&&(PF.card.ic.bg===""||PF.card.ic.bg==="theme"||PF.card.ic.bg==="none"))PF.card.ic.bg="solid";ykChange()},snap:()=>[PF.card.ic[key],PF.card.ic.bg],restore:v=>{PF.card.ic[key]=v[0];PF.card.ic.bg=v[1];ykChange()}});
   $(host).append(ui.el);ykCC.push(ui.sync)}
@@ -11372,7 +11443,7 @@ function ykInit(){
   if(d.cat){pfCat=d.cat;pfPickerSync($("ykAvs"));return}
   if(d.ykt){ykTg=d.ykt;for(const x of $("ykTargets").children)x.setAttribute("aria-pressed",x.dataset.ykt===ykTg);return}
   if(d.ykmv){const[x,y]=d.ykmv.split(",").map(Number);return ykMove(x*4,y*4)}
-  if(d.tpl)PF.cardTemplate=d.tpl;else if(d.ratio)c.ratio=d.ratio;else if(d.frame)c.frame=d.frame;else if(d.corner)c.deco=d.corner==="1"?"on":"off";else if(d.ion)c.tf[PF.cardTemplate].iconOn=d.ion==="1";else if(d.photo)c.tf[PF.cardTemplate].photo=d.photo;else if(d.shape)c.shape=d.shape;else if(d.shield)c.shield=d.shield;else if(d.icbg!==undefined)c.ic.bg=d.icbg;else if(d.icfr!==undefined)c.ic.fr=d.icfr;else if(d.col){PF.themeColor=d.col;c.themeSet=true}else if(d.av)PF.avatar="preset:"+d.av;else if(d.clear==="colors"){c.bgColor=c.textColor=c.frameColor="";c.themeSet=false;msg("テンプレートの色に戻しました")}else if(d.clear==="icon"){c.ic=pfIcClean();msg("アイコンの設定を初期値に戻しました")}else if(d.clear==="shield"){c.shield="classic";c.badge=27;msg("盾を初期値に戻しました")}else if(d.clear)c[d.clear]="";else return;
+  if(d.tpl)PF.cardTemplate=d.tpl;else if(d.ratio)c.ratio=d.ratio;else if(d.frame)c.tf[PF.cardTemplate].frame=d.frame;else if(d.corner)c.deco=d.corner==="1"?"on":"off";else if(d.ion)c.tf[PF.cardTemplate].iconOn=d.ion==="1";else if(d.photo)c.tf[PF.cardTemplate].photo=d.photo;else if(d.shape)c.tf[PF.cardTemplate].shape=d.shape;else if(d.shield)c.shield=d.shield;else if(d.emb){const[,sh,icn,bg,edge,fg]=PF_EMBS[+d.emb];c.shield=sh;const n=icn?PF_ICONS.findIndex(a=>a[0].includes(icn)):27;c.badge=n<0?27:n;c.emb={bg,edge,fg}}else if(d.son)c.stamp.on=d.son==="1";else if(d.stx)c.stamp.text=d.stx;else if(d.sshape)c.stamp.shape=d.sshape;else if(d.sline)c.stamp.line=d.sline;else if(d.icbg!==undefined)c.ic.bg=d.icbg;else if(d.icfr!==undefined)c.ic.fr=d.icfr;else if(d.col){PF.themeColor=d.col;c.themeSet=true}else if(d.av)PF.avatar="preset:"+d.av;else if(d.clear==="colors"){c.bgColor=c.textColor=c.frameColor="";c.themeSet=false;msg("テンプレートの色に戻しました")}else if(d.clear==="icon"){c.ic=pfIcClean();msg("アイコンの設定を初期値に戻しました")}else if(d.clear==="shield"){c.shield="classic";c.badge=27;c.emb=pfEmbClean();msg("紋章を初期値に戻しました")}else if(d.clear)c[d.clear]="";else return;
   ykChange();
  });
  $("ykSizeBtn").addEventListener("click",()=>ykPop($("ykSize").hidden?"ykSize":""));
@@ -11399,7 +11470,7 @@ function ykInit(){
   await deliver(b,ykFile());msg("この環境では直接共有できないため、画像を保存しました。投稿に添付してください")});
  $("ykCopy").addEventListener("click",async()=>{const t="カドつくで自己紹介カードを作りました！ #カドつく";try{await navigator.clipboard.writeText(t);msg("共有テキストをコピーしました")}catch(e){const a=$("ykCopyBox");a.hidden=false;a.value=t;a.select();msg("下の文字を選んでコピーしてください")}});
  $("ykBk").addEventListener("click",()=>{ykClose(false);$("secOut").querySelector(".lgBackup").click()});
- $("ykReset").addEventListener("click",()=>{Object.assign(PF.card,{frame:"std",shape:"rect",shield:"classic",ic:pfIcClean(),deco:"",badge:27,font:"",textColor:"",bgColor:"",frameColor:"",themeSet:false,pos:{}});ykZ=1;ykX=ykY=0;ykZoomApply();ykPop("");ykChange();msg("配置・色を見本の初期値に戻しました")});
+ $("ykReset").addEventListener("click",()=>{for(const q of Object.values(PF.card.tf))Object.assign(q,{frame:"std",shape:"rect",title:"",sub:""});Object.assign(PF.card,{frame:"std",shape:"rect",shield:"classic",emb:pfEmbClean(),stamp:pfStampClean(),ic:pfIcClean(),deco:"",badge:27,font:"",textColor:"",bgColor:"",frameColor:"",themeSet:false,pos:{}});ykZ=1;ykX=ykY=0;ykZoomApply();ykPop("");ykChange();msg("配置・色を見本の初期値に戻しました")});
 }
 pfInit();
 ykInit();
